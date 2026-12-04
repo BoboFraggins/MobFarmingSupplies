@@ -5,11 +5,17 @@ import dev.architectury.platform.Platform;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,7 +42,8 @@ import org.slf4j.LoggerFactory;
  * "CLIENTDATA x y z" logs the client's copy of the block entity there. "MENUBUTTON id" presses
  * button {@code id} of the open menu, "QUICKMOVE slot" shift-clicks that slot of it, "USEKEY
  * down|up" holds or releases the use key (to drink), "BUTTON label" presses the open screen's
- * button whose label contains that text, and "CLOSE" closes the open screen.
+ * button whose label contains that text, "CLOSE" closes the open screen, and "CHECKKEYS name..."
+ * checks that each named key mapping is registered: see {@link #checkKeys}.
  */
 public final class DevCommands {
 
@@ -68,6 +75,33 @@ public final class DevCommands {
         ClientTickEvent.CLIENT_POST.register(DevCommands::tick);
     }
 
+    /**
+     * Checks that each named key mapping is in the Controls screen's list (the client's
+     * {@code options.keyMappings}) with a name and a named category, as the language file gives
+     * them. Logs "CHECKKEYS ok name" for each good one and an error for each problem.
+     */
+    private static void checkKeys(Minecraft mc, List<String> expected) {
+        Map<String, KeyMapping> registered = new HashMap<>();
+        for (KeyMapping mapping : mc.options.keyMappings) registered.put(mapping.getName(), mapping);
+        for (String name : expected) {
+            if (name.isEmpty()) continue;
+            KeyMapping mapping = registered.get(name);
+            if (mapping == null) {
+                LOGGER.error("CHECKKEYS missing {}: not in the Controls screen's key list (registered too late, or never)", name);
+                continue;
+            }
+            List<String> problems = new ArrayList<>();
+            if (!I18n.exists(name)) problems.add("no name in the language file");
+            if (!I18n.exists(mapping.getCategory())) problems.add("its category " + mapping.getCategory() + " has no name");
+            if (problems.isEmpty()) {
+                LOGGER.info("CHECKKEYS ok {} ({}, {})", name, mapping.getTranslatedKeyMessage().getString(),
+                        I18n.get(mapping.getCategory()));
+            } else {
+                LOGGER.error("CHECKKEYS bad {}: {}", name, String.join("; ", problems));
+            }
+        }
+    }
+
     private static void tick(Minecraft mc) {
         MinecraftServer server = mc.getSingleplayerServer();
         if (mc.player == null || server == null || ++ticks < SETTLE_TICKS) return;
@@ -86,6 +120,10 @@ public final class DevCommands {
         if (line.isEmpty()) return;
         if (line.startsWith("WAIT ")) {
             waiting = Integer.parseInt(line.substring(5).strip());
+            return;
+        }
+        if (line.startsWith("CHECKKEYS")) {
+            checkKeys(mc, List.of(line.substring(9).strip().split("\\s+")));
             return;
         }
         if (line.startsWith("CAMERA ")) {

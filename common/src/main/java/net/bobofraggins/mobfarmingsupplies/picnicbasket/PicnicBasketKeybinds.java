@@ -28,8 +28,16 @@ public final class PicnicBasketKeybinds {
             InputConstants.KEY_B,
             CATEGORY);
 
-    public static void init() {
+    /**
+     * Must run during mod construction: on NeoForge, Architectury only forwards mappings to
+     * {@code RegisterKeyMappingsEvent}, which fires while {@code Options} is being built —
+     * long before client setup. Registering later silently drops the key.
+     */
+    public static void registerKeyMappings() {
         KeyMappingRegistry.register(OPEN_BASKET);
+    }
+
+    public static void init() {
         ClientTickEvent.CLIENT_POST.register(mc -> {
             while (OPEN_BASKET.consumeClick()) {
                 NetworkManager.sendToServer(new OpenPicnicBasketPacket());

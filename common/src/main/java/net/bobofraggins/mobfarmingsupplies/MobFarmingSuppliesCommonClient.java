@@ -47,6 +47,16 @@ public final class MobFarmingSuppliesCommonClient {
 
     private MobFarmingSuppliesCommonClient() {}
 
+    /**
+     * Registers the mod's key mappings. Call from the client mod constructor / client
+     * initializer, NOT from {@link #init()}: NeoForge fires RegisterKeyMappingsEvent before
+     * FMLClientSetupEvent, and Architectury silently discards keys registered after it.
+     */
+    public static void registerKeyMappings() {
+        PicnicBasketKeybinds.registerKeyMappings();
+        net.bobofraggins.mobfarmingsupplies.magnet.MagnetKeybinds.registerKeyMappings();
+    }
+
     public static void init() {
         // Development only: renders block icons for the docs when MFS_RENDER_ICONS is set.
         net.bobofraggins.mobfarmingsupplies.client.devtools.BlockIconRenderer.register();

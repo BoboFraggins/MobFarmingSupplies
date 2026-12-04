@@ -36,6 +36,7 @@ public class MobFarmingSuppliesFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        MobFarmingSuppliesCommonClient.registerKeyMappings();
         MobFarmingSuppliesCommonClient.init();
         // The Potions of Flight and Oresight tint their liquid (26.x does this in their item definitions).
         for (var potions : java.util.List.of(Registration.FLIGHT_POTIONS, Registration.ORESIGHT_POTIONS)) {
