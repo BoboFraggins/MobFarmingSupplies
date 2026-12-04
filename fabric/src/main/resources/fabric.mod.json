@@ -13,6 +13,9 @@
     "client": [
       "net.bobofraggins.mobfarmingsupplies.fabric.MobFarmingSuppliesFabricClient"
     ],
+    "fabric-gametest": [
+      "net.bobofraggins.mobfarmingsupplies.fabric.gametest.FabricGameTests"
+    ],
     "jei_mod_plugin": [
       "net.bobofraggins.mobfarmingsupplies.jei.MobFarmingSuppliesJeiPlugin"
     ],

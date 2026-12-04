@@ -68,6 +68,9 @@ public class MobFarmingSupplies {
         // Networking registered in MobFarmingSuppliesCommon.init() via MFSNetwork (Phase 6)
 
         if (Platform.getEnvironment() == Env.CLIENT) {
+            // Key mappings must be registered now, not in client setup: RegisterKeyMappingsEvent
+            // has already fired by then and Architectury would silently drop them.
+            MobFarmingSuppliesCommonClient.registerKeyMappings();
             // Deferred to FMLClientSetupEvent so RegistrySupplier.get() calls are safe (registries committed by then)
             modEventBus.addListener((FMLClientSetupEvent e) -> MobFarmingSuppliesCommonClient.init());
             // NeoForge-specific client events (renderers, standalone models, NeoForge fluid rendering, etc.)

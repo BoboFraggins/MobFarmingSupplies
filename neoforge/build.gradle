@@ -27,6 +27,14 @@ loom {
             programArg '--nogui'
             property 'neoforge.enabledGameTestNamespaces', mod_id
         }
+        // Loads the mod and its data, runs the game tests (common gametest.MFSGameTests) and stops.
+        // tools/test.sh runs it.
+        gameTestServer {
+            server()
+            mainClass = 'net.neoforged.fml.startup.GameTestServer'
+            property 'neoforge.enableGameTest', 'true'
+            property 'neoforge.enabledGameTestNamespaces', mod_id
+        }
         configureEach {
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
@@ -82,6 +90,10 @@ tasks.withType(ProcessResources).configureEach {
 
 shadowJar {
     exclude 'fabric.mod.json'
+    // Game tests and their structure are development only.
+    exclude 'net/bobofraggins/mobfarmingsupplies/gametest/**'
+    exclude 'net/bobofraggins/mobfarmingsupplies/*/gametest/**'
+    exclude 'data/mobfarmingsupplies/structure/gametest/**'
     exclude 'architectury.common.json'
     configurations = [project.configurations.shadowCommon]
     archiveBaseName = mod_id

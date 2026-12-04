@@ -19,8 +19,12 @@ public final class MagnetKeybinds {
             InputConstants.UNKNOWN.getValue(),
             PicnicBasketKeybinds.CATEGORY);
 
-    public static void init() {
+    /** Must run during mod construction — see {@link PicnicBasketKeybinds#registerKeyMappings()}. */
+    public static void registerKeyMappings() {
         KeyMappingRegistry.register(TOGGLE_MAGNET);
+    }
+
+    public static void init() {
         ClientTickEvent.CLIENT_POST.register(mc -> {
             while (TOGGLE_MAGNET.consumeClick()) {
                 NetworkManager.sendToServer(new ToggleMagnetPacket());
