@@ -5,7 +5,11 @@ import dev.architectury.platform.Platform;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +22,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.locale.Language;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.server.MinecraftServer;
@@ -34,7 +41,9 @@ import org.slf4j.LoggerFactory;
  * "MENUBUTTON id" presses button {@code id} of the open menu, "QUICKMOVE slot" shift-clicks
  * that slot of the open menu, "USEKEY down|up" holds or releases the use key (to drink), and
  * "CLICK label" presses the open screen's button whose label contains that text, and "CLOSE"
- * closes the open screen.
+ * closes the open screen. "USEON x y z" uses the held item on the top of that block (places a
+ * block item), "HIDEGUI on|off" hides the HUD as F1 does, and "CHECKKEYS name..." checks that each
+ * named key mapping is registered: see {@link #checkKeys}.
  */
 public final class DevCommands {
 
@@ -63,6 +72,36 @@ public final class DevCommands {
             return;
         }
         ClientTickEvent.CLIENT_POST.register(DevCommands::tick);
+    }
+
+    /**
+     * Checks that each named key mapping is in the game's options, which is what the Controls
+     * screen lists, and that it and its category have names in the language file. Logs
+     * "CHECKKEYS ok name" for each good one and an error for each problem: tools/test.sh
+     * counts the first and fails on the second. (Registering a key too late leaves it out of the
+     * options without any other sign.)
+     */
+    private static void checkKeys(Minecraft mc, List<String> expected) {
+        Map<String, KeyMapping> registered = new HashMap<>();
+        for (KeyMapping mapping : mc.options.keyMappings) registered.put(mapping.getName(), mapping);
+        for (String name : expected) {
+            if (name.isEmpty()) continue;
+            KeyMapping mapping = registered.get(name);
+            if (mapping == null) {
+                LOGGER.error("CHECKKEYS missing {}: not in the Controls screen's key list (registered too late, or never)", name);
+                continue;
+            }
+            List<String> problems = new ArrayList<>();
+            if (!Language.getInstance().has(name)) problems.add("no name in the language file");
+            String category = mapping.getCategory().label().getContents() instanceof TranslatableContents t ? t.getKey() : null;
+            if (category == null || !Language.getInstance().has(category)) problems.add("its category " + mapping.getCategory().id() + " has no name");
+            if (problems.isEmpty()) {
+                LOGGER.info("CHECKKEYS ok {} ({}, {})", name, mapping.getTranslatedKeyMessage().getString(),
+                        mapping.getCategory().label().getString());
+            } else {
+                LOGGER.error("CHECKKEYS bad {}: {}", name, String.join("; ", problems));
+            }
+        }
     }
 
     private static void tick(Minecraft mc) {
@@ -140,6 +179,29 @@ public final class DevCommands {
             // Sets the player's experience bar fraction directly (to recreate float drift).
             float bar = Float.parseFloat(line.substring(6).strip());
             server.execute(() -> server.getPlayerList().getPlayers().getFirst().experienceProgress = bar);
+            return;
+        }
+        if (line.startsWith("USEON ")) {
+            // Uses the main-hand item on the top face of the block at x y z, as a player's click does.
+            String[] p = line.substring(6).strip().split("\\s+");
+            BlockPos target = new BlockPos(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(target).add(0, 0.5, 0), Direction.UP, target, false);
+                InteractionResult result = player.getMainHandItem().useOn(
+                        new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+                LOGGER.info("USEON {} -> {}", target, result);
+            });
+            return;
+        }
+        if (line.startsWith("HIDEGUI ")) {
+            // Hides the HUD and chat, as F1 does ("HIDEGUI on|off"), for clean screenshots.
+            boolean hide = line.substring(8).strip().equals("on");
+            if (mc.gui.hud.isHidden() != hide) mc.gui.hud.toggle();
+            return;
+        }
+        if (line.startsWith("CHECKKEYS")) {
+            checkKeys(mc, List.of(line.substring(9).strip().split("\\s+")));
             return;
         }
         if (line.equals("CLOSE")) {

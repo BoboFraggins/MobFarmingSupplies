@@ -59,6 +59,7 @@ public class MobFarmingSuppliesFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        MobFarmingSuppliesCommonClient.registerKeyMappings();
         MobFarmingSuppliesCommonClient.init();
         // Oresight's x-ray outlines, submitted with the world's other geometry.
         net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS.register(ctx ->
