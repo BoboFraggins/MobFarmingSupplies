@@ -37,7 +37,11 @@ public abstract class ZombieFinalizeSpawnMixin {
                 || spawnReason == MobSpawnType.BUCKET
                 || spawnReason == MobSpawnType.DISPENSER) return;
 
+        // The level's random, not self.level()'s: zombies spawned during world generation (with a
+        // structure) are set up on a generation thread, where only the generation region's random
+        // may be used. The server level's throws "Accessing LegacyRandomSource from multiple
+        // threads" and crashes the game. (Forge's FinalizeSpawn event hands over the same level.)
         Zombie self = (Zombie) (Object) this;
-        MagicHatZombieHandler.tryEquipMagicHat(self, self.level().getRandom());
+        MagicHatZombieHandler.tryEquipMagicHat(self, level.getRandom());
     }
 }

@@ -1,5 +1,10 @@
 # Mob Farming Supplies
 
+## 26.3.0.9, 26.2.0.10, 26.1.2.12, 1.21.1.4
+
+* Fixed keybind registration ordering on Neoforge
+* Fixed potential crash on Fabric with magic hats and zombies
+
 ## 1.20.1.0
 
 * First release for Minecraft 1.20.1, on Forge
