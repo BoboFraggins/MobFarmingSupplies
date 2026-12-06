@@ -17,7 +17,8 @@
     "EntityVexCollisionMixin",
     "WitherBossMixin",
     "SonicBoomMixin",
-    "WardenMixin"
+    "WardenMixin",
+    "GrindstoneMenuMixin"
   ],
   "client": [
     "HumanoidModelMixin",

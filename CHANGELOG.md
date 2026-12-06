@@ -2,6 +2,8 @@
 
 ## 26.3.0.9, 26.2.0.10, 26.1.2.12, 1.21.1.4
 
+* Added ability to apply Efficiency to Experience Syringes to increase capacity
+
 * Fixed keybind registration ordering on Neoforge
 * Fixed potential crash on Fabric with magic hats and zombies
 

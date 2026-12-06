@@ -31,6 +31,10 @@ public final class FabricExperienceSyringeFluidStorage implements Storage<FluidV
 
     // ── Helpers ─────────────────────────────────────────────────────────────────
 
+    private int capacityXp() {
+        return ExperienceSyringeItem.capacity(ctx.getItemVariant().toStack(1));
+    }
+
     private int storedXp() {
         ItemStack stack = ctx.getItemVariant().toStack((int) ctx.getAmount());
         return stack.getOrDefault(Registration.EXPERIENCE_SYRINGE_STORED_XP.get(), 0);
@@ -60,7 +64,7 @@ public final class FabricExperienceSyringeFluidStorage implements Storage<FluidV
         if (!resource.getFluid().is(Registration.TAG_EXPERIENCE_FLUID)) return 0;
 
         int stored = storedXp();
-        int capacityMb = ExperienceSyringeItem.xpToMb(ExperienceSyringeItem.CAPACITY);
+        int capacityMb = ExperienceSyringeItem.xpToMb(capacityXp());
         int storedMb = ExperienceSyringeItem.xpToMb(stored);
         long toInsert = Math.min(FabricFluidUnits.toMb(maxAmount), capacityMb - storedMb); // syringe counts in mB
         if (toInsert <= 0) return 0;
@@ -114,7 +118,7 @@ public final class FabricExperienceSyringeFluidStorage implements Storage<FluidV
 
         @Override
         public long getCapacity() {
-            return FabricFluidUnits.toDroplets(ExperienceSyringeItem.xpToMb(ExperienceSyringeItem.CAPACITY));
+            return FabricFluidUnits.toDroplets(ExperienceSyringeItem.xpToMb(capacityXp()));
         }
     }
 }

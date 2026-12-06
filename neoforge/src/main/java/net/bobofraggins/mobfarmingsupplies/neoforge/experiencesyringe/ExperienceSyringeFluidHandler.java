@@ -61,7 +61,7 @@ public class ExperienceSyringeFluidHandler extends ItemAccessResourceHandler<Flu
 
     @Override
     protected int getCapacity(int index, FluidResource resource) {
-        return ExperienceSyringeItem.xpToMb(ExperienceSyringeItem.CAPACITY);
+        return ExperienceSyringeItem.xpToMb(ExperienceSyringeItem.capacity(itemAccess.getResource().toStack(1)));
     }
 
     @Override

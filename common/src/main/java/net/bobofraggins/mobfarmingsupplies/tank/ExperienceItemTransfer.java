@@ -82,7 +82,7 @@ public final class ExperienceItemTransfer {
             setSyringeXp(result, stored - (int) points);
         } else {
             if (!canTake) return null;
-            long points = Math.min(ExperienceSyringeItem.CAPACITY, be.getAmount() / MB_PER_XP);
+            long points = Math.min(ExperienceSyringeItem.capacity(stack), be.getAmount() / MB_PER_XP);
             if (points <= 0) return null;
             be.extract(points * MB_PER_XP, false);
             setSyringeXp(result, (int) points);

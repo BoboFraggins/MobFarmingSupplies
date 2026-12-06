@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
 import java.util.function.Consumer;
@@ -31,24 +32,53 @@ import java.util.function.Consumer;
  * </ul>
  *
  * <p>Capacity is {@value #CAPACITY} XP points (≈ 32 buckets of XP Juice at the
- * {@value #XP_PER_BUCKET} XP-per-bucket conversion rate). A durability bar shows
- * the fill level in the inventory.
+ * {@value #XP_PER_BUCKET} XP-per-bucket conversion rate), tripled for each level of
+ * Efficiency (see {@link #capacity}). A durability bar shows the fill level in the inventory.
  */
 public class ExperienceSyringeItem extends Item {
 
     /** XP points stored per bucket of XP fluid (1 bucket = 1 000 mB = 50 XP points). */
     public static final int XP_PER_BUCKET = 50;
-    /** Total capacity in XP points (32 buckets). */
+    /** Capacity in XP points of a syringe without Efficiency (32 buckets). */
     public static final int CAPACITY = 32 * XP_PER_BUCKET; // 1 600
+    /** Each level of Efficiency multiplies the capacity by this. */
+    public static final int EFFICIENCY_MULTIPLIER = 3;
+    /** Levels of Efficiency above this (from commands) add nothing more. */
+    public static final int MAX_EFFICIENCY = 5;
+    /** The largest capacity any syringe can have: Efficiency V, 3^5 × 1 600 = 388 800 XP. */
+    public static final int MAX_CAPACITY = capacityFor(MAX_EFFICIENCY);
+
+    private static int capacityFor(int efficiency) {
+        int capacity = CAPACITY;
+        for (int i = 0; i < efficiency; i++) capacity *= EFFICIENCY_MULTIPLIER;
+        return capacity;
+    }
+
+    /** The syringe's level of Efficiency, at most {@link #MAX_EFFICIENCY}. */
+    public static int efficiency(ItemStack stack) {
+        for (var entry : stack.getEnchantments().entrySet()) {
+            if (entry.getKey().is(Enchantments.EFFICIENCY)) return Math.min(entry.getIntValue(), MAX_EFFICIENCY);
+        }
+        return 0;
+    }
+
+    /** This syringe's capacity in XP points: {@link #CAPACITY}, tripled per level of Efficiency. */
+    public static int capacity(ItemStack stack) {
+        return capacityFor(efficiency(stack));
+    }
+
+    public static int storedXp(ItemStack stack) {
+        return stack.getOrDefault(Registration.EXPERIENCE_SYRINGE_STORED_XP.get(), 0);
+    }
 
     /** Converts XP points to mB for fluid system display (1 XP = 20 mB). */
     public static int xpToMb(int xp) {
-        return xp * 1000 / XP_PER_BUCKET;
+        return (int) ((long) xp * 1000 / XP_PER_BUCKET);
     }
 
-    /** Converts mB to XP points, clamped to {@link #CAPACITY} to avoid overflow. */
+    /** Converts mB to XP points, clamped to {@link #MAX_CAPACITY} to avoid overflow. */
     public static int mbToXp(int mb) {
-        return (int) Math.min((long) mb * XP_PER_BUCKET / 1000, CAPACITY);
+        return (int) Math.min((long) mb * XP_PER_BUCKET / 1000, MAX_CAPACITY);
     }
 
     public ExperienceSyringeItem(Item.Properties properties) {
@@ -67,7 +97,7 @@ public class ExperienceSyringeItem extends Item {
 
         if (player.isShiftKeyDown()) {
             // Deposit one level: the current level's progress, or at an exact level the level below.
-            int toStore = Math.min(PylonExperience.pointsBelow(player, 1), CAPACITY - stored);
+            int toStore = Math.min(PylonExperience.pointsBelow(player, 1), capacity(stack) - stored);
             if (toStore > 0) {
                 if (player instanceof ServerPlayer server) PylonExperience.addPoints(server, -toStore);
                 stack.set(Registration.EXPERIENCE_SYRINGE_STORED_XP.get(), stored + toStore);
@@ -117,7 +147,7 @@ public class ExperienceSyringeItem extends Item {
             TooltipFlag flag) {
         int stored = stack.getOrDefault(Registration.EXPERIENCE_SYRINGE_STORED_XP.get(), 0);
         int storedMb   = xpToMb(stored);
-        int capacityMb = xpToMb(CAPACITY);
+        int capacityMb = xpToMb(capacity(stack));
         tooltipAdder.accept(
                 Component.translatable(
                         "item.mobfarmingsupplies.experience_syringe.stored",
@@ -133,7 +163,7 @@ public class ExperienceSyringeItem extends Item {
     @Override
     public int getBarWidth(ItemStack stack) {
         int stored = stack.getOrDefault(Registration.EXPERIENCE_SYRINGE_STORED_XP.get(), 0);
-        return Math.round(13f * stored / CAPACITY);
+        return Math.min(13, Math.round(13f * stored / capacity(stack)));
     }
 
     @Override

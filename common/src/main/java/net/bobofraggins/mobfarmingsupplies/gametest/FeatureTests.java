@@ -8,6 +8,7 @@ import java.util.function.BiConsumer;
 import net.bobofraggins.mobfarmingsupplies.absorptionhopper.AbsorptionHopperBlockEntity;
 import net.bobofraggins.mobfarmingsupplies.disenchanter.DisenchanterBlockEntity;
 import net.bobofraggins.mobfarmingsupplies.essencehopper.Essence;
+import net.bobofraggins.mobfarmingsupplies.experiencesyringe.ExperienceSyringeItem;
 import net.bobofraggins.mobfarmingsupplies.fan.FanBlock;
 import net.bobofraggins.mobfarmingsupplies.mobharvester.MobHarvesterBlock;
 import net.bobofraggins.mobfarmingsupplies.potion.TieredPotionItem;
@@ -27,6 +28,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.GrindstoneMenu;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.animal.cow.Cow;
@@ -66,6 +71,9 @@ final class FeatureTests {
         t.add(GameTestKit.test("xp_anvil", "repairs", 100, FeatureTests::anvil));
         t.add(GameTestKit.test("disenchanter", "pulls_enchantment", 400, FeatureTests::disenchanter));
         t.add(GameTestKit.test("upgrade_station", "every_recipe", 40, FeatureTests::upgradeStation));
+        t.add(GameTestKit.test("syringe", "efficiency_capacity", 20, FeatureTests::syringeEfficiency));
+        t.add(GameTestKit.test("syringe", "stores_past_base_cap", 20, FeatureTests::syringeStoresMore));
+        t.add(GameTestKit.test("syringe", "grindstone_refuses_overfull", 20, FeatureTests::syringeGrindstone));
         return t;
     }
 
@@ -354,5 +362,102 @@ final class FeatureTests {
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("no field " + name + " on " + owner.getClass(), e);
         }
+    }
+
+    // ── Experience Syringe ──────────────────────────────────────────────────────
+
+    private static ItemStack syringe(GameTestHelper helper, int efficiency, int storedXp) {
+        ItemStack stack = new ItemStack(Registration.EXPERIENCE_SYRINGE.get());
+        if (efficiency > 0) stack.enchant(enchantment(helper, Enchantments.EFFICIENCY), efficiency);
+        if (storedXp > 0) stack.set(Registration.EXPERIENCE_SYRINGE_STORED_XP.get(), storedXp);
+        return stack;
+    }
+
+    private static net.minecraft.core.Holder<Enchantment> enchantment(GameTestHelper helper,
+                                                                     net.minecraft.resources.ResourceKey<Enchantment> key) {
+        return helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
+    }
+
+    /** Efficiency (and only it) goes on, and triples the capacity per level. */
+    private static void syringeEfficiency(GameTestHelper helper) {
+        int capacity = ExperienceSyringeItem.CAPACITY;
+        for (int level = 0; level <= 5; level++) {
+            int got = ExperienceSyringeItem.capacity(syringe(helper, level, 0));
+            check(helper, got == capacity, "Efficiency " + level + ": capacity " + got + ", wanted " + capacity);
+            capacity *= 3;
+        }
+        ItemStack plain = syringe(helper, 0, 0);
+        check(helper, plain.isEnchantable(), "an enchanting table won't take the syringe");
+        check(helper, enchantment(helper, Enchantments.EFFICIENCY).value().canEnchant(plain), "Efficiency can't go on the syringe");
+        for (var other : List.of(Enchantments.FORTUNE, Enchantments.SILK_TOUCH, Enchantments.UNBREAKING, Enchantments.MENDING)) {
+            check(helper, !enchantment(helper, other).value().canEnchant(plain), other.identifier() + " can go on the syringe");
+        }
+        // An anvil puts an Efficiency book on.
+        ServerPlayer player = GameTestKit.player(helper);
+        try {
+            AnvilMenu anvil = new AnvilMenu(0, player.getInventory(),
+                    ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(GameTestKit.CENTRE)));
+            ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+            book.enchant(enchantment(helper, Enchantments.EFFICIENCY), 2);
+            anvil.getSlot(0).set(syringe(helper, 0, 500));
+            anvil.getSlot(1).set(book);
+            ItemStack out = anvil.getSlot(2).getItem();
+            check(helper, ExperienceSyringeItem.efficiency(out) == 2, "the anvil made " + out + ", wanted a syringe with Efficiency II");
+            check(helper, ExperienceSyringeItem.storedXp(out) == 500, "the anvil's syringe holds " + ExperienceSyringeItem.storedXp(out) + " XP, wanted 500");
+        } finally {
+            GameTestKit.remove(helper, player);
+        }
+        helper.succeed();
+    }
+
+    /** Storing a level fills an enchanted syringe past the unenchanted cap, but not a plain one. */
+    private static void syringeStoresMore(GameTestHelper helper) {
+        int cap = ExperienceSyringeItem.CAPACITY;
+        ServerPlayer player = GameTestKit.player(helper);
+        try {
+            player.setShiftKeyDown(true);
+            for (int efficiency : new int[] {0, 1}) {
+                player.giveExperienceLevels(50);
+                player.setItemInHand(InteractionHand.MAIN_HAND, syringe(helper, efficiency, cap));
+                hand(player).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+                int stored = ExperienceSyringeItem.storedXp(hand(player));
+                if (efficiency == 0) check(helper, stored == cap, "a full plain syringe took more XP: " + stored);
+                else check(helper, stored > cap && stored <= cap * 3, "Efficiency I syringe holds " + stored + " after storing a level, wanted more than " + cap);
+            }
+        } finally {
+            GameTestKit.remove(helper, player);
+        }
+        helper.succeed();
+    }
+
+    /**
+     * The grindstone takes Efficiency off a syringe holding no more than an unenchanted one can,
+     * and refuses (no result) one holding more, so no XP is lost.
+     */
+    private static void syringeGrindstone(GameTestHelper helper) {
+        int cap = ExperienceSyringeItem.CAPACITY;
+        ServerPlayer player = GameTestKit.player(helper);
+        try {
+            int[][] cases = {{2, cap + 1, -1}, {2, cap * 6, -1}, {2, cap, cap}, {1, cap / 2, cap / 2}};  // efficiency, stored, result (-1: refused)
+            for (int[] c : cases) {
+                GrindstoneMenu grindstone = new GrindstoneMenu(0, player.getInventory(),
+                        ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(GameTestKit.CENTRE)));
+                grindstone.getSlot(GrindstoneMenu.INPUT_SLOT).set(syringe(helper, c[0], c[1]));
+                ItemStack out = grindstone.getSlot(GrindstoneMenu.RESULT_SLOT).getItem();
+                String what = "Efficiency " + c[0] + " syringe with " + c[1] + " XP";
+                if (c[2] < 0) {
+                    check(helper, out.isEmpty(), "the grindstone took a " + what + " and made " + out
+                            + " (" + ExperienceSyringeItem.storedXp(out) + " XP), wanted it refused");
+                    continue;
+                }
+                check(helper, out.is(Registration.EXPERIENCE_SYRINGE.get()) && ExperienceSyringeItem.efficiency(out) == 0,
+                        "the grindstone made " + out + " from a " + what + ", wanted a plain syringe");
+                int stored = ExperienceSyringeItem.storedXp(out);
+                check(helper, stored == c[2], what + " came out of the grindstone with " + stored + ", wanted " + c[2]);
+            }
+        } finally {
+            GameTestKit.remove(helper, player);
+        }
+        helper.succeed();
     }
 }

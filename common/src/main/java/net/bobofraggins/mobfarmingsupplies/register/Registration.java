@@ -408,7 +408,7 @@ public final class Registration {
     public static final RegistrySupplier<DataComponentType<Integer>> EXPERIENCE_SYRINGE_STORED_XP =
             DATA_COMPONENTS.register("experience_syringe_stored_xp",
                     () -> DataComponentType.<Integer>builder()
-                            .persistent(Codec.intRange(0, ExperienceSyringeItem.CAPACITY))
+                            .persistent(Codec.intRange(0, ExperienceSyringeItem.MAX_CAPACITY))
                             .networkSynchronized(ByteBufCodecs.VAR_INT)
                             .build());
 
@@ -1220,7 +1220,10 @@ public final class Registration {
             ITEMS.register("experience_syringe",
                     () -> new ExperienceSyringeItem(new Item.Properties()
                             .setId(itemKey("experience_syringe"))
-                            .stacksTo(1)));
+                            .stacksTo(1)
+                            // Enchanting tables offer it Efficiency (its only enchantment, through the
+                            // minecraft:enchantable/mining tag), which multiplies its capacity.
+                            .enchantable(10)));
 
     // ── DNA Sample Pack items ─────────────────────────────────────────────────────
     // Mob lists are config-driven (MFSConfig) and read lazily via supplier. The Common packs
