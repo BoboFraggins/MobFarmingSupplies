@@ -42,7 +42,7 @@ public class HeadPikeMenu extends AbstractContainerMenu {
         this.pike = pike;
         pike.startOpen(inventory.player);
         for (int i = 0; i < HeadPikeBlockEntity.SLOTS; i++) {
-            addSlot(new Slot(pike, i, SKULL_X, SKULL_TOP + i * 18) {
+            addSlot(new Slot(pike, i, SKULL_X, SKULL_TOP + i * 18, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return container.canPlaceItem(getContainerSlot(), stack);

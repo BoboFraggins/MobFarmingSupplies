@@ -20,7 +20,6 @@ import net.bobofraggins.mobfarmingsupplies.xpanvil.XpAnvilMenu;
 import net.bobofraggins.mobfarmingsupplies.neoforge.tank.TankFluidHandler;
 import net.bobofraggins.mobfarmingsupplies.neoforge.tank.TankItemAccessFluidHandler;
 import net.bobofraggins.mobfarmingsupplies.neoforge.tank.TankItemFluidHandler;
-import net.bobofraggins.mobfarmingsupplies.neoforge.xpjuice.XpJuiceFluid;
 import net.bobofraggins.mobfarmingsupplies.essencehopper.Essence;
 import net.minecraft.sounds.SoundEvents;
 import net.neoforged.bus.api.IEventBus;
@@ -29,11 +28,8 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.bobofraggins.mobfarmingsupplies.logisticsorter.SideMode;
 import net.bobofraggins.mobfarmingsupplies.logisticsorter.neoforge.LogisticSorterItemHandler;
 import net.bobofraggins.mobfarmingsupplies.omnihopper.neoforge.OmniHopperCapabilities;
-import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.bobofraggins.mobfarmingsupplies.register.ModCompatRegistration;
@@ -46,9 +42,6 @@ public final class NeoForgeOnlyRegistration {
     private NeoForgeOnlyRegistration() {}
 
     // ── NeoForge-only DeferredRegisters ──────────────────────────────────────────
-
-    public static final DeferredRegister<FluidType> FLUID_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, MobFarmingSuppliesCommon.MODID);
 
     // Note: FLUIDS DeferredRegister removed — fluid registration moved to common Registration (Phase 7c)
 
@@ -87,62 +80,6 @@ public final class NeoForgeOnlyRegistration {
             LOOT_MODIFIER_SERIALIZERS.register("smore_chest",
                     () -> SmoreChestLootModifier.CODEC);
 
-    // ── XP Juice fluid ────────────────────────────────────────────────────────────
-
-    public static final net.neoforged.neoforge.registries.DeferredHolder<FluidType, FluidType> XP_JUICE_TYPE =
-            FLUID_TYPES.register("xp_juice",
-                    () -> new FluidType(
-                            FluidType.Properties.create()
-                                    .density(900).viscosity(1500).temperature(300)
-                                    .lightLevel(10)
-                                    .isWaterLike(true)
-                                    .sound(SoundActions.BUCKET_FILL,  SoundEvents.PLAYER_LEVELUP)
-                                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.EXPERIENCE_ORB_PICKUP)));
-
-    // XP_JUICE_SOURCE, XP_JUICE_FLOWING, XP_JUICE_BLOCK, XP_JUICE_BUCKET moved to
-    // common Registration (Phase 7c) — use Registration.XP_JUICE_* everywhere.
-
-    public static final BaseFlowingFluid.Properties XP_JUICE_FLUID_PROPS =
-            new BaseFlowingFluid.Properties(
-                    XP_JUICE_TYPE,
-                    () -> (XpJuiceFluid.Source) Registration.XP_JUICE_SOURCE.get(),
-                    () -> (XpJuiceFluid.Flowing) Registration.XP_JUICE_FLOWING.get())
-                    .bucket(() -> Registration.XP_JUICE_BUCKET.get())
-                    .block(() -> Registration.XP_JUICE_BLOCK.get())
-                    .slopeFindDistance(2)
-                    .levelDecreasePerBlock(1)
-                    .tickRate(20);
-
-    // ── Essences ──────────────────────────────────────────────────────────────────
-
-    public static final java.util.Map<Essence, net.neoforged.neoforge.registries.DeferredHolder<FluidType, FluidType>> ESSENCE_TYPES =
-            new java.util.EnumMap<>(Essence.class);
-    public static final java.util.Map<Essence, BaseFlowingFluid.Properties> ESSENCE_FLUID_PROPS =
-            new java.util.EnumMap<>(Essence.class);
-
-    static {
-        for (Essence essence : Essence.values()) {
-            var type = FLUID_TYPES.register(essence.fluidId(),
-                    () -> new FluidType(
-                            FluidType.Properties.create()
-                                    .density(3000).viscosity(6000).temperature(300)
-                                    .lightLevel(15)
-                                    .sound(SoundActions.BUCKET_FILL,  SoundEvents.BUCKET_FILL_LAVA)
-                                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)));
-            ESSENCE_TYPES.put(essence, type);
-            // Lava's flow. New sources need FluidType's canConvertToSource, which stays off.
-            ESSENCE_FLUID_PROPS.put(essence, new BaseFlowingFluid.Properties(
-                    type,
-                    () -> Registration.ESSENCE_SOURCES.get(essence).get(),
-                    () -> Registration.ESSENCE_FLOWING.get(essence).get())
-                    .bucket(() -> Registration.ESSENCE_BUCKETS.get(essence).get())
-                    .block(() -> Registration.ESSENCE_BLOCKS.get(essence).get())
-                    .slopeFindDistance(2)
-                    .levelDecreasePerBlock(2)
-                    .tickRate(30));
-        }
-    }
-
     // ── Tank ──────────────────────────────────────────────────────────────────────
     // TANK, TANK_ITEM, TANK_BE_TYPE, TANK_MENU moved to common Registration
     // Note: TANK_CONTENTS also moved to common Registration
@@ -163,7 +100,6 @@ public final class NeoForgeOnlyRegistration {
 
         INGREDIENT_TYPES.register(modEventBus);
         LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
-        FLUID_TYPES.register(modEventBus);
         // FLUIDS removed — fluid instances now in common Registration (Phase 7c)
         // CREATIVE_TABS removed — creative tab moved to common Registration
 

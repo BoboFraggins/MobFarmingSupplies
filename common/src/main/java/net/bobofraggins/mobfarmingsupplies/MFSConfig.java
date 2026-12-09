@@ -40,7 +40,8 @@ public final class MFSConfig {
     public static final List<String> DEFAULT_RARE_HOSTILE = List.of(
             "minecraft:breeze", "minecraft:evoker", "minecraft:phantom",
             "minecraft:pillager", "minecraft:vindicator", "minecraft:cave_spider",
-            "minecraft:husk", "minecraft:bogged", "minecraft:ravager");
+            "minecraft:husk", "minecraft:bogged", "minecraft:ravager",
+            "minecraft:frostbite");
 
     public static final List<String> DEFAULT_NETHER = List.of(
             "minecraft:blaze", "minecraft:ghast", "minecraft:magma_cube",
@@ -65,7 +66,7 @@ public final class MFSConfig {
             "minecraft:strider", "minecraft:trader_llama", "minecraft:turtle",
             "minecraft:villager", "minecraft:wolf",
             // Undead / monster variants
-            "minecraft:hoglin", "minecraft:husk", "minecraft:piglin",
+            "minecraft:frostbite", "minecraft:hoglin", "minecraft:husk", "minecraft:piglin",
             "minecraft:skeleton_horse", "minecraft:zombie", "minecraft:zombie_horse",
             "minecraft:zombie_nautilus", "minecraft:zombie_villager",
             "minecraft:zombified_piglin", "minecraft:zoglin");

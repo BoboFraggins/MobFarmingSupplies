@@ -2,7 +2,6 @@ package net.bobofraggins.mobfarmingsupplies.colorworkstation;
 
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -63,8 +62,8 @@ public class ColorWorkstationMenu extends AbstractContainerMenu {
     }
 
     /** Client side: the position comes over the network; the slots and data are synced in. */
-    public ColorWorkstationMenu(int windowId, Inventory inv, FriendlyByteBuf buf) {
-        this(windowId, inv, buf.readBlockPos(), new SimpleContainer(MACHINE_SLOTS), new SimpleContainerData(2));
+    public ColorWorkstationMenu(int windowId, Inventory inv, BlockPos pos) {
+        this(windowId, inv, pos, new SimpleContainer(MACHINE_SLOTS), new SimpleContainerData(2));
     }
 
     private ColorWorkstationMenu(int windowId, Inventory inv, BlockPos pos, Container dyes, ContainerData data) {
@@ -73,7 +72,7 @@ public class ColorWorkstationMenu extends AbstractContainerMenu {
         this.access = ContainerLevelAccess.create(inv.player.level(), pos);
 
         for (int i = 0; i < MACHINE_SLOTS; i++) {
-            addSlot(new Slot(dyes, i, GRID_X + (i % 4) * 18, GRID_Y + (i / 4) * 18) {
+            addSlot(new Slot(dyes, i, GRID_X + (i % 4) * 18, GRID_Y + (i / 4) * 18, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -82,11 +81,11 @@ public class ColorWorkstationMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
         addDataSlots(data);
     }

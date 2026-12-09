@@ -29,6 +29,7 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Block entity for the Mob Harvester.
@@ -205,7 +206,7 @@ public class MobHarvesterBlockEntity extends BlockEntity implements MenuProvider
     // ── Client sync ───────────────────────────────────────────────────────────────
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

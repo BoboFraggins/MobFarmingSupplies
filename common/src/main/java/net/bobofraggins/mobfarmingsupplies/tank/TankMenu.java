@@ -45,7 +45,7 @@ public class TankMenu extends AbstractContainerMenu {
         // bottles specifically (never registered as such a storage on either loader — see
         // TankBottleTransfer — so the generic check alone would silently reject them, most
         // noticeably on NeoForge which, unlike Fabric, exposes no fallback capability for them).
-        addSlot(new Slot(transferContainer, 0, FLUID_IN_X, FLUID_IN_Y) {
+        addSlot(new Slot(transferContainer, 0, FLUID_IN_X, FLUID_IN_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return canFillOrEmpty(stack);
@@ -53,7 +53,7 @@ public class TankMenu extends AbstractContainerMenu {
         });
 
         // Slot 1: output-only — player takes the processed container, cannot place
-        addSlot(new Slot(transferContainer, 1, FLUID_OUT_X, FLUID_OUT_Y) {
+        addSlot(new Slot(transferContainer, 1, FLUID_OUT_X, FLUID_OUT_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -63,12 +63,12 @@ public class TankMenu extends AbstractContainerMenu {
         // Player inventory (slots 2–28)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         // Hotbar (slots 29–37)
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 

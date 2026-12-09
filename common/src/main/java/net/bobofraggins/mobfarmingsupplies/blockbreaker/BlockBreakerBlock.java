@@ -27,6 +27,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
+import net.bobofraggins.mobfarmingsupplies.shared.menu.ExtendedMenus;
 
 /**
  * Block Breaker — breaks the blocks at its INPUT sides and pushes the drops out of its OUTPUT
@@ -88,7 +89,7 @@ public class BlockBreakerBlock extends BaseEntityBlock {
         if (!level.isClientSide()
                 && level.getBlockEntity(pos) instanceof BlockBreakerBlockEntity be
                 && player instanceof ServerPlayer sp) {
-            MenuRegistry.openExtendedMenu(sp, be, buf -> buf.writeBlockPos(pos));
+            ExtendedMenus.openAt(sp, be, pos);
         }
         return InteractionResult.SUCCESS;
     }

@@ -54,6 +54,8 @@ import net.minecraft.world.entity.EntityTypes;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
 import net.bobofraggins.mobfarmingsupplies.toilet.ToiletBlockEntityRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 
 public class MobFarmingSuppliesFabricClient implements ClientModInitializer {
 
@@ -173,62 +175,28 @@ public class MobFarmingSuppliesFabricClient implements ClientModInitializer {
     }
 
     /**
-     * Registers {@code mobfarmingsupplies:tank_renderer} and {@code logistic_sorter_renderer} and {@code omnidirectional_hopper_renderer} (referenced by
-     * {@code items/tank.json} and {@code items/logistic_sorter.json})
-     * against vanilla's {@code SpecialModelRenderers.ID_MAPPER}.
-     *
-     * <p>NeoForge has {@code RegisterSpecialModelRendererEvent} for this; Fabric has no
-     * equivalent API, so we reach the (private but late-bound, live-map-backed) ID_MAPPER
-     * field via reflection. Must run before the first model bake / resource reload, which
-     * {@code onInitializeClient()} satisfies.
+     * Registers the mod's special model renderer types ({@code mobfarmingsupplies:tank_renderer} and
+     * the rest, referenced by its {@code items/*.json}) and item model types. Since 26.4 these are
+     * vanilla client registries, filled while the client initializes.
      */
-    @SuppressWarnings("unchecked")
     private static void registerSpecialModelRenderers() {
-        try {
-            Field idMapperField = SpecialModelRenderers.class.getDeclaredField("ID_MAPPER");
-            idMapperField.setAccessible(true);
-            ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> idMapper =
-                    (ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends SpecialModelRenderer.Unbaked<?>>>)
-                            idMapperField.get(null);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "tank_renderer"),
-                    TankItemRenderer.Unbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "logistic_sorter_renderer"),
-                    LogisticSorterItemRenderer.Unbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "omnidirectional_hopper_renderer"),
-                    OmniHopperItemRenderer.Unbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "einstein_rosen_bridge_renderer"),
-                    OmniHopperItemRenderer.BridgeUnbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "mob_head_renderer"),
-                    MobHeadItemRenderer.Unbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "inhibitor_item"),
-                    InhibitorItemRenderer.Unbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "gui_backdrop"),
-                    GuiBackdropRenderer.Unbaked.MAP_CODEC);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "giant_lawn_ornament"),
-                    GiantOrnamentItemRenderer.Unbaked.MAP_CODEC);
-        } catch (ReflectiveOperationException e) {
-            throw new RuntimeException("Failed to register mobfarmingsupplies special model renderers", e);
-        }
-        try {
-            // Item model types, likewise registered in vanilla's private ItemModels.ID_MAPPER.
-            Field idMapperField = ItemModels.class.getDeclaredField("ID_MAPPER");
-            idMapperField.setAccessible(true);
-            ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ItemModel.Unbaked>> idMapper =
-                    (ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ItemModel.Unbaked>>)
-                            idMapperField.get(null);
-            idMapper.put(
-                    Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "animated"),
-                    AnimatedItemModel.Unbaked.MAP_CODEC);
-        } catch (ReflectiveOperationException e) {
-            throw new RuntimeException("Failed to register mobfarmingsupplies item model types", e);
-        }
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "tank_renderer"), TankItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "logistic_sorter_renderer"), LogisticSorterItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "omnidirectional_hopper_renderer"), OmniHopperItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "einstein_rosen_bridge_renderer"), OmniHopperItemRenderer.BridgeUnbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "mob_head_renderer"), MobHeadItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "inhibitor_item"), InhibitorItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "gui_backdrop"), GuiBackdropRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "giant_lawn_ornament"), GiantOrnamentItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "animated"), AnimatedItemModel.Unbaked.MAP_CODEC);
     }
 }

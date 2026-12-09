@@ -4,11 +4,11 @@ import net.bobofraggins.mobfarmingsupplies.shared.ui.Dialog;
 import net.bobofraggins.mobfarmingsupplies.shared.ui.PlayerInventoryPane;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * Screen for the XP Powered Anvil: the experience gauge, then the item being repaired, an arrow
@@ -43,13 +43,16 @@ public class XpAnvilScreen extends AbstractContainerScreen<XpAnvilMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
         int x = leftPos;
         int y = topPos;
@@ -57,13 +60,14 @@ public class XpAnvilScreen extends AbstractContainerScreen<XpAnvilMenu> {
         PlayerInventoryPane.drawSlotBg(g, x + XpAnvilMenu.OUTPUT_X, y + XpAnvilMenu.ROW_Y);
         int arrowX = x + XpAnvilMenu.ARROW_X;
         int arrowY = y + XpAnvilMenu.ROW_Y;
-        g.blit(RenderPipelines.GUI_TEXTURED, FURNACE, arrowX, arrowY, ARROW_U, ARROW_V, ARROW_W, ARROW_H, 256, 256);
+        g.blit(GuiPipeline.TEXTURED, FURNACE, arrowX, arrowY, ARROW_U, ARROW_V, ARROW_W, ARROW_H, 256, 256);
         int filled = Mth.ceil(menu.progress() * ARROW_W);
         if (filled > 0) {
-            g.blitSprite(RenderPipelines.GUI_TEXTURED, ARROW_FILL, ARROW_W, 16, 0, 0, arrowX, arrowY, filled, 16);
+            g.blitSprite(GuiPipeline.TEXTURED, ARROW_FILL, ARROW_W, 16, 0, 0, arrowX, arrowY, filled, 16);
         }
         drawGauge(g, x + XpAnvilMenu.GAUGE_X, y + XpAnvilMenu.GAUGE_Y);
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
+        extractMfsTooltip(g, g.mouseX(), g.mouseY());
     }
 
     /** The experience gauge: a sunken bar filling from the bottom in XP Juice green. */
@@ -84,19 +88,17 @@ public class XpAnvilScreen extends AbstractContainerScreen<XpAnvilMenu> {
     }
 
     /** The gauge's amount, on hover. */
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractMfsTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         int gx = leftPos + XpAnvilMenu.GAUGE_X, gy = topPos + XpAnvilMenu.GAUGE_Y;
         if (mouseX >= gx && mouseX < gx + XpAnvilMenu.GAUGE_W && mouseY >= gy && mouseY < gy + XpAnvilMenu.GAUGE_H) {
             g.setTooltipForNextFrame(font, Component.translatable("gui.mobfarmingsupplies.incubator.experience",
                     menu.experience(), menu.capacity()), mouseX, mouseY);
             return;
         }
-        super.extractTooltip(g, mouseX, mouseY);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         // The Dialog draws the title.
     }
 }

@@ -2,10 +2,10 @@ package net.bobofraggins.mobfarmingsupplies.headpike;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.client.gui.GuiPipeline;
 
 /** The Head Pike's screen: a dispenser's panel with one column of skull slots. */
 public class HeadPikeScreen extends AbstractContainerScreen<HeadPikeMenu> {
@@ -26,9 +26,9 @@ public class HeadPikeScreen extends AbstractContainerScreen<HeadPikeMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256);
         for (int i = 0; i < 3; i++) {
             if (menu.getSlot(i).hasItem()) {
                 int x = leftPos + HeadPikeMenu.SKULL_X, y = topPos + HeadPikeMenu.SKULL_TOP + i * 18;

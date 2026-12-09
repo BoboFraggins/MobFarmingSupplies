@@ -30,6 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
+import net.minecraft.util.CommonColors;
 
 /**
  * The head of a mob, as drawn by Mob Heads: the {@code head} part of the mob's own model (with its
@@ -58,6 +59,7 @@ public final class MobHeadModels {
     private static final Identifier SLIME = Identifier.withDefaultNamespace("textures/entity/slime/slime.png");
     private static final Identifier SULFUR_CUBE_INNER = Identifier.withDefaultNamespace("textures/entity/sulfur_cube/sulfur_cube_inner.png");
     private static final Identifier DROWNED_OUTER = Identifier.withDefaultNamespace("textures/entity/zombie/drowned_outer_layer.png");
+    private static final Identifier FROSTBITE_OUTER = Identifier.withDefaultNamespace("textures/entity/zombie/frostbite_outer_layer.png");
     private static final Identifier KOB_PATTERN = Identifier.withDefaultNamespace("textures/entity/fish/tropical_a_pattern_1.png");
 
     private static final int FULL_BRIGHT = 0xF000F0;
@@ -169,6 +171,10 @@ public final class MobHeadModels {
                 ModelPart outer = bakeHead(ModelLayers.DROWNED_OUTER_LAYER, "head");
                 if (outer != null) layers.add(new Layer(outer, RenderTypes.entityCutout(DROWNED_OUTER), -1));
             }
+            case "frostbite" -> {
+                ModelPart outer = bakeHead(ModelLayers.FROSTBITE_OUTER_LAYER, "head");
+                if (outer != null) layers.add(new Layer(outer, RenderTypes.entityCutout(FROSTBITE_OUTER), -1));
+            }
             case "slime" -> {
                 ModelPart outer = bakeHead(ModelLayers.SLIME_OUTER, null);
                 layers.add(new Layer(outer, RenderTypes.entityTranslucent(SLIME), -1));
@@ -194,10 +200,10 @@ public final class MobHeadModels {
             }
             case "tropical_fish" -> {
                 // The one type of head stands for every pattern: a clownfish, the best known.
-                layers.set(0, new Layer(part, layers.getFirst().renderType(), DyeColor.ORANGE.getTextureDiffuseColor()));
+                layers.set(0, new Layer(part, layers.getFirst().renderType(), CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.ORANGE)));
                 ModelPart pattern = bakeHead(ModelLayers.TROPICAL_FISH_SMALL_PATTERN, null);
                 if (pattern != null) layers.add(new Layer(pattern, RenderTypes.entityCutout(KOB_PATTERN),
-                        DyeColor.WHITE.getTextureDiffuseColor()));
+                        CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE)));
             }
             default -> {}
         }

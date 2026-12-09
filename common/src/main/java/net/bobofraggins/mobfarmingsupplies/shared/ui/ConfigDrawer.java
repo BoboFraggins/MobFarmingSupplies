@@ -3,8 +3,8 @@ package net.bobofraggins.mobfarmingsupplies.shared.ui;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * Animated slide-out config panel that appears to the left of the main dialog.
@@ -109,20 +109,20 @@ public class ConfigDrawer {
         g.enableScissor(visibleLeft, drawerTop, dialogX + 1, drawerTop + drawerH);
         g.fill(drawerX + CORNER, drawerTop + CORNER, dialogX + 1, drawerTop + drawerH - CORNER, COLOR_BODY);
 
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_TL, drawerX, drawerTop, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_TL, drawerX, drawerTop, 0, 0, CORNER, CORNER, CORNER, CORNER);
         int edgeW = WIDTH + TAB_W - CORNER;
         for (int px = 0; px < edgeW; px++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_TOP, drawerX + CORNER + px, drawerTop, 0, 0, 1, CORNER, 1, CORNER);
+            g.blit(GuiPipeline.TEXTURED, TEX_TOP, drawerX + CORNER + px, drawerTop, 0, 0, 1, CORNER, 1, CORNER);
         }
 
         int midH = drawerH - 2 * CORNER;
         for (int py = 0; py < midH; py++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_LEFT, drawerX, drawerTop + CORNER + py, 0, 0, CORNER, 1, CORNER, 1);
+            g.blit(GuiPipeline.TEXTURED, TEX_LEFT, drawerX, drawerTop + CORNER + py, 0, 0, CORNER, 1, CORNER, 1);
         }
 
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_BL, drawerX, drawerTop + drawerH - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_BL, drawerX, drawerTop + drawerH - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
         for (int px = 0; px < edgeW; px++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_BOT, drawerX + CORNER + px, drawerTop + drawerH - CORNER, 0, 0, 1, CORNER, 1, CORNER);
+            g.blit(GuiPipeline.TEXTURED, TEX_BOT, drawerX + CORNER + px, drawerTop + drawerH - CORNER, 0, 0, 1, CORNER, 1, CORNER);
         }
 
         for (int i = 0; i < panes.size(); i++) {
@@ -147,21 +147,21 @@ public class ConfigDrawer {
         int midH = TAB_H - 2 * CORNER;
 
         g.fill(tabX + CORNER, tabY + CORNER, tabX + TAB_W + 1, tabY + TAB_H - CORNER, COLOR_BODY);
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_TL, tabX, tabY, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_TL, tabX, tabY, 0, 0, CORNER, CORNER, CORNER, CORNER);
         for (int px = 0; px < TAB_W - CORNER + 1; px++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_TOP, tabX + CORNER + px, tabY, 0, 0, 1, CORNER, 1, CORNER);
+            g.blit(GuiPipeline.TEXTURED, TEX_TOP, tabX + CORNER + px, tabY, 0, 0, 1, CORNER, 1, CORNER);
         }
         for (int py = 0; py < midH; py++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_LEFT, tabX, tabY + CORNER + py, 0, 0, CORNER, 1, CORNER, 1);
+            g.blit(GuiPipeline.TEXTURED, TEX_LEFT, tabX, tabY + CORNER + py, 0, 0, CORNER, 1, CORNER, 1);
         }
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_BL, tabX, tabY + TAB_H - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_BL, tabX, tabY + TAB_H - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
         for (int px = 0; px < TAB_W - CORNER + 1; px++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_BOT, tabX + CORNER + px, tabY + TAB_H - CORNER, 0, 0, 1, CORNER, 1, CORNER);
+            g.blit(GuiPipeline.TEXTURED, TEX_BOT, tabX + CORNER + px, tabY + TAB_H - CORNER, 0, 0, 1, CORNER, 1, CORNER);
         }
 
         if (showTabButton) {
             boolean hovered = mouseX >= tabX && mouseX < tabX + TAB_W + 1 && mouseY >= tabY && mouseY < tabY + TAB_H;
-            g.blitSprite(RenderPipelines.GUI_TEXTURED, hovered ? BUTTON_HOVER : BUTTON_NORMAL, tabX + 4, tabY + 3, 16, 16);
+            g.blitSprite(GuiPipeline.TEXTURED, hovered ? BUTTON_HOVER : BUTTON_NORMAL, tabX + 4, tabY + 3, 16, 16);
         }
     }
 

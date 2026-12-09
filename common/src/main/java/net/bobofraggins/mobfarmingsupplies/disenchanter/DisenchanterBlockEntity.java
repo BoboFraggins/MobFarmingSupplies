@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderGetter;
 
 /**
  * The XP Powered Disenchanter: every {@value #TIME} ticks, drawing {@value #EXPERIENCE} mB of
@@ -274,7 +275,7 @@ public class DisenchanterBlockEntity extends TankBlockEntity {
 
     /** Clients only need to know whether it's working (for the runes); the window sends the rest. */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean(TAG_WORKING, working);
         return tag;

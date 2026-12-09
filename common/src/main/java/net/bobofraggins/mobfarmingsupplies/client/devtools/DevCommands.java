@@ -217,7 +217,7 @@ public final class DevCommands {
                     if (child instanceof net.minecraft.client.gui.components.AbstractButton button
                             && button.getMessage().getString().contains(label)) {
                         button.onPress(new net.minecraft.client.input.KeyEvent(
-                                257, 0, 0)); // 257 is GLFW_KEY_ENTER
+                                257, 0, 0, false)); // 257 is GLFW_KEY_ENTER
                         LOGGER.info("CLICK {}", label);
                         return;
                     }

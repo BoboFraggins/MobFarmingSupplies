@@ -4,7 +4,6 @@ import net.bobofraggins.mobfarmingsupplies.register.MFSTags;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.bobofraggins.mobfarmingsupplies.tank.TankTier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -63,8 +62,8 @@ public class IncubatorMenu extends AbstractContainerMenu {
     }
 
     /** Client side: the position comes over the network; the slots and progress are synced in. */
-    public IncubatorMenu(int windowId, Inventory inv, FriendlyByteBuf buf) {
-        this(windowId, inv, buf.readBlockPos(), new SimpleContainer(IncubatorBlockEntity.SLOTS),
+    public IncubatorMenu(int windowId, Inventory inv, BlockPos pos) {
+        this(windowId, inv, pos, new SimpleContainer(IncubatorBlockEntity.SLOTS),
                 new SimpleContainerData(IncubatorBlockEntity.ROWS), new SimpleContainerData(2), null);
     }
 
@@ -77,7 +76,7 @@ public class IncubatorMenu extends AbstractContainerMenu {
         this.access = ContainerLevelAccess.create(inv.player.level(), pos);
         this.incubator = incubator;
 
-        addSlot(new Slot(items, IncubatorBlockEntity.DNA_SLOT, DNA_X, DNA_Y) {
+        addSlot(new Slot(items, IncubatorBlockEntity.DNA_SLOT, DNA_X, DNA_Y, Slot.Section.SECOND_INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return isSample(stack);
@@ -89,7 +88,7 @@ public class IncubatorMenu extends AbstractContainerMenu {
             }
         });
         for (int row = 0; row < IncubatorBlockEntity.ROWS; row++) {
-            addSlot(new Slot(items, IncubatorBlockEntity.FIRST_INPUT + row, INPUT_X, rowY(row)) {
+            addSlot(new Slot(items, IncubatorBlockEntity.FIRST_INPUT + row, INPUT_X, rowY(row), Slot.Section.INPUT) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return isInput(stack);
@@ -97,7 +96,7 @@ public class IncubatorMenu extends AbstractContainerMenu {
             });
         }
         for (int row = 0; row < IncubatorBlockEntity.ROWS; row++) {
-            addSlot(new Slot(items, IncubatorBlockEntity.FIRST_OUTPUT + row, OUTPUT_X, rowY(row)) {
+            addSlot(new Slot(items, IncubatorBlockEntity.FIRST_OUTPUT + row, OUTPUT_X, rowY(row), Slot.Section.RESULT) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -106,11 +105,11 @@ public class IncubatorMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
         addDataSlots(progress);
         addDataSlots(tank);

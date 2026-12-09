@@ -9,10 +9,6 @@ public final class XpJuicePlatformHelperImpl {
     private XpJuicePlatformHelperImpl() {}
 
     public static FlowingFluid createSourceFluid() {
-        return new XpJuiceFluid.Source();
-    }
-
-    public static FlowingFluid createFlowingFluid() {
-        return new XpJuiceFluid.Flowing();
+        return new XpJuiceFluid();
     }
 }

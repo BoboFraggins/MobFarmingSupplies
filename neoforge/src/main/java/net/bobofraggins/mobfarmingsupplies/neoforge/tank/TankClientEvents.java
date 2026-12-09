@@ -4,10 +4,6 @@ import net.bobofraggins.mobfarmingsupplies.MobFarmingSuppliesCommon;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.bobofraggins.mobfarmingsupplies.tank.TankScreen;
 import net.bobofraggins.mobfarmingsupplies.experiencepylon.ExperiencePylonScreen;
 import net.bobofraggins.mobfarmingsupplies.incubator.IncubatorScreen;
@@ -15,13 +11,17 @@ import net.bobofraggins.mobfarmingsupplies.xpanvil.XpAnvilScreen;
 import net.bobofraggins.mobfarmingsupplies.disenchanter.DisenchanterRenderer;
 import net.bobofraggins.mobfarmingsupplies.disenchanter.DisenchanterScreen;
 import net.bobofraggins.mobfarmingsupplies.disenchanter.XpRuneProvider;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.bobofraggins.mobfarmingsupplies.neoforge.client.ClientRegistrations;
 
 public final class TankClientEvents {
 
     private TankClientEvents() {}
 
     @SubscribeEvent
-    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void onRegisterRenderers(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.renderers(registerEvent);
+        if (event == null) return;
         event.registerBlockEntityRenderer(Registration.TANK_BE_TYPE.get(), TankRenderer::new);
         event.registerBlockEntityRenderer(Registration.EXPERIENCE_PYLON_BE_TYPE.get(), NeoExperiencePylonRenderer::new);
         event.registerBlockEntityRenderer(Registration.COLOR_WORKSTATION_BE_TYPE.get(), NeoColorWorkstationRenderer::new);
@@ -33,12 +33,16 @@ public final class TankClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
+    public static void onRegisterParticleProviders(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.particles(registerEvent);
+        if (event == null) return;
         event.registerSpriteSet(Registration.XP_RUNE.get(), XpRuneProvider::new);
     }
 
     @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+    public static void onRegisterMenuScreens(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.menuScreens(registerEvent);
+        if (event == null) return;
         event.register(Registration.TANK_MENU.get(), TankScreen::new);
         event.register(Registration.EXPERIENCE_PYLON_MENU.get(), ExperiencePylonScreen::new);
         event.register(Registration.INCUBATOR_MENU.get(), IncubatorScreen::new);
@@ -50,7 +54,9 @@ public final class TankClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRegisterSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
+    public static void onRegisterSpecialModelRenderers(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.specialModelRenderers(registerEvent);
+        if (event == null) return;
         event.register(
                 Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "tank_renderer"),
                 TankItemRenderer.Unbaked.MAP_CODEC);

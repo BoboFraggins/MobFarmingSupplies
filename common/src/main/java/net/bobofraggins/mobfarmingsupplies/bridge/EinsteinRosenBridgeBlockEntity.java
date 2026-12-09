@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Einstein-Rosen Bridge: an Omnidirectional Hopper whose INPUT sides feed the OUTPUT sides of every
@@ -316,7 +317,7 @@ public class EinsteinRosenBridgeBlockEntity extends BlockEntity implements SideO
     // ── Client sync ───────────────────────────────────────────────────────────────
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = saveWithoutMetadata(registries);
         if (level != null && !level.isClientSide() && channel != 0) tag.putBoolean("AndMode", settings().andMode());
         return tag;

@@ -3,9 +3,9 @@ package net.bobofraggins.mobfarmingsupplies.shared.ui;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * A dialog window that stacks {@link IDialogPane} instances vertically below a title bar.
@@ -129,25 +129,25 @@ public class Dialog {
         int midH = totalH - 2 * CORNER;
 
         // Top corners + top edge
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_TL, x, y, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_TL, x, y, 0, 0, CORNER, CORNER, CORNER, CORNER);
         for (int px = 0; px < midW; px++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_TOP, x + CORNER + px, y, 0, 0, 1, CORNER, 1, CORNER);
+            g.blit(GuiPipeline.TEXTURED, TEX_TOP, x + CORNER + px, y, 0, 0, 1, CORNER, 1, CORNER);
         }
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_TR, x + width - CORNER, y, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_TR, x + width - CORNER, y, 0, 0, CORNER, CORNER, CORNER, CORNER);
 
         // Side edges + body fill
         for (int py = 0; py < midH; py++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_LEFT,  x,                 bodyTop + py, 0, 0, CORNER, 1, CORNER, 1);
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_RIGHT, x + width - CORNER, bodyTop + py, 0, 0, CORNER, 1, CORNER, 1);
+            g.blit(GuiPipeline.TEXTURED, TEX_LEFT,  x,                 bodyTop + py, 0, 0, CORNER, 1, CORNER, 1);
+            g.blit(GuiPipeline.TEXTURED, TEX_RIGHT, x + width - CORNER, bodyTop + py, 0, 0, CORNER, 1, CORNER, 1);
         }
         g.fill(x + CORNER, bodyTop, x + width - CORNER, bodyBot - CORNER, COLOR_BODY);
 
         // Bottom edge + bottom corners
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_BL, x, bodyBot - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_BL, x, bodyBot - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
         for (int px = 0; px < midW; px++) {
-            g.blit(RenderPipelines.GUI_TEXTURED, TEX_BOT, x + CORNER + px, bodyBot - CORNER, 0, 0, 1, CORNER, 1, CORNER);
+            g.blit(GuiPipeline.TEXTURED, TEX_BOT, x + CORNER + px, bodyBot - CORNER, 0, 0, 1, CORNER, 1, CORNER);
         }
-        g.blit(RenderPipelines.GUI_TEXTURED, TEX_BR, x + width - CORNER, bodyBot - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
+        g.blit(GuiPipeline.TEXTURED, TEX_BR, x + width - CORNER, bodyBot - CORNER, 0, 0, CORNER, CORNER, CORNER, CORNER);
 
         // Title left-aligned in title bar
         g.text(font, title, x + 8, y + 6, 0xFF404040, false);

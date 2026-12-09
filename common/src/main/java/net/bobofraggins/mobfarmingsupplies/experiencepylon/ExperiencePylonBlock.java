@@ -40,6 +40,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.bobofraggins.mobfarmingsupplies.shared.menu.ExtendedMenus;
 
 /**
  * The Experience Pylon: a store for experience fluid, two blocks tall ({@link TallBlock}). The
@@ -154,7 +155,7 @@ public class ExperiencePylonBlock extends BaseEntityBlock {
         if (!level.isClientSide() && blockEntity(level, pos, state) instanceof ExperiencePylonBlockEntity be
                 && player instanceof ServerPlayer sp) {
             BlockPos lower = be.getBlockPos();
-            MenuRegistry.openExtendedMenu(sp, be, buf -> buf.writeBlockPos(lower));
+            ExtendedMenus.openAt(sp, be, lower);
         }
         return InteractionResult.SUCCESS;
     }

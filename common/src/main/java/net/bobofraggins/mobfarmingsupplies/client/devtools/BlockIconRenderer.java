@@ -178,7 +178,8 @@ public final class BlockIconRenderer {
                 (long) RENDER_SIZE * RENDER_SIZE * pixelSize);
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         pending.incrementAndGet();
-        encoder.copyTextureToBuffer(texture, buffer, 0, () -> {
+        encoder.copyTextureToBuffer(texture, buffer, 0, 0);
+        RenderSystem.queueFencedTask(() -> {
             try (GpuBufferSlice.MappedView view = buffer.map(true, false)) {
                 save(name, view.data(), pixelSize);
             } catch (Exception e) {
@@ -188,7 +189,7 @@ public final class BlockIconRenderer {
                 atlas.close();
                 pending.decrementAndGet();
             }
-        }, 0);
+        });
     }
 
     /** Crops the rendered item, scales it to fit {@link #FILL} of the image, and writes the PNG. */

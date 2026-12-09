@@ -168,7 +168,8 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -534,7 +535,7 @@ public final class Registration {
                     () -> new PresentBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("present"))
                             .strength(3.0f, 1000.0f)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .noOcclusion()));
 
     public static final RegistrySupplier<PresentBlockItem> PRESENT_ITEM =
@@ -554,7 +555,7 @@ public final class Registration {
                             .setId(blockKey("mob_harvester"))
                             .strength(3.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()
                             .pushReaction(PushReaction.IMMOVEABLE))); // a piston would split its halves
 
@@ -613,7 +614,7 @@ public final class Registration {
                             .setId(blockKey("clone_o_matic"))
                             .strength(3.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> CLONE_O_MATIC_ITEM =
@@ -636,7 +637,7 @@ public final class Registration {
                             .setId(blockKey("absorption_hopper"))
                             .strength(3.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> ABSORPTION_HOPPER_ITEM =
@@ -659,7 +660,7 @@ public final class Registration {
                             .setId(blockKey("essence_hopper"))
                             .strength(3.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> ESSENCE_HOPPER_ITEM =
@@ -682,7 +683,7 @@ public final class Registration {
                             .setId(blockKey("ender_inhibitor"))
                             .strength(3.0f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> ENDER_INHIBITOR_ITEM =
@@ -705,7 +706,7 @@ public final class Registration {
                             .setId(blockKey("wither_inhibitor"))
                             .strength(3.0f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> WITHER_INHIBITOR_ITEM =
@@ -725,7 +726,7 @@ public final class Registration {
                     () -> new net.bobofraggins.mobfarmingsupplies.wardeninhibitor.WardenInhibitorBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("warden_inhibitor"))
                             .strength(3.0f)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> WARDEN_INHIBITOR_ITEM =
@@ -746,7 +747,7 @@ public final class Registration {
                             .setId(blockKey("muffler"))
                             .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_GRAY)
                             .strength(0.8f)
-                            .sound(SoundType.WOOL)
+                            .sound(BlockSoundSets.WOOL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> MUFFLER_ITEM =
@@ -767,7 +768,7 @@ public final class Registration {
                             .setId(blockKey("fan"))
                             .strength(2.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> FAN_ITEM =
@@ -805,7 +806,7 @@ public final class Registration {
                             .setId(blockKey("vector_plate"))
                             .strength(2.0f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .isValidSpawn((state, level, pos, entityType) -> true)
                             .noOcclusion()));
 
@@ -822,7 +823,7 @@ public final class Registration {
                             .setId(blockKey("halting_plate"))
                             .strength(2.0f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .isValidSpawn((state, level, pos, entityType) -> true)
                             .noOcclusion()));
 
@@ -839,7 +840,7 @@ public final class Registration {
                             .setId(blockKey("wither_proof_glass"))
                             .strength(1.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .noOcclusion()
                             .isViewBlocking((s, r, p, aabb) -> false)));
 
@@ -856,7 +857,7 @@ public final class Registration {
                             .setId(blockKey("mob_exclusion_glass"))
                             .strength(1.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .noOcclusion()
                             .isSuffocating((s, r, p) -> false)
                             .isViewBlocking((s, r, p, aabb) -> false)));
@@ -874,7 +875,7 @@ public final class Registration {
                             .setId(blockKey("player_exclusion_glass"))
                             .strength(1.5f)
                             .explosionResistance(Float.MAX_VALUE)
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .noOcclusion()
                             .isSuffocating((s, r, p) -> false)
                             .isViewBlocking((s, r, p, aabb) -> false)));
@@ -892,7 +893,7 @@ public final class Registration {
                             .setId(blockKey("forsaken_soil"))
                             .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
                             .strength(0.6f)
-                            .sound(SoundType.GRASS)));
+                            .sound(BlockSoundSets.GRASS)));
 
     public static final RegistrySupplier<BlockItem> FORSAKEN_SOIL_ITEM =
             ITEMS.register("forsaken_soil",
@@ -905,7 +906,7 @@ public final class Registration {
                             .setId(blockKey("hyper_farmland"))
                             .mapColor(net.minecraft.world.level.material.MapColor.COLOR_YELLOW)
                             .strength(0.6f)
-                            .sound(SoundType.GRAVEL)
+                            .sound(BlockSoundSets.GRAVEL)
                             .isViewBlocking((st, l, p, aabb) -> true)
                             .isSuffocating((st, l, p) -> true)));
 
@@ -921,7 +922,7 @@ public final class Registration {
                     () -> new ToggleButtonBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("red_alert_button"))
                             .strength(0.5f)
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
                             .noOcclusion(),
                             RED_ALERT_SOUND));
 
@@ -935,7 +936,7 @@ public final class Registration {
                     () -> new ToggleButtonBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("dramatic_button"))
                             .strength(0.5f)
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
                             .noOcclusion(),
                             DRAMATIC_SOUND));
 
@@ -949,7 +950,7 @@ public final class Registration {
                     () -> new ToggleButtonBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("rimshot_button"))
                             .strength(0.5f)
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
                             .noOcclusion(),
                             RIMSHOT_SOUND));
 
@@ -963,7 +964,7 @@ public final class Registration {
                     () -> new ToggleButtonBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("wilhelm_button"))
                             .strength(0.5f)
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
                             .noOcclusion(),
                             WILHELM_SOUND));
 
@@ -974,11 +975,9 @@ public final class Registration {
 
     // ── XP Juice fluid ────────────────────────────────────────────────────────────
 
+    // 26.4 fluids are one Fluid each, flowing being a state of it: there's no "_flowing" fluid.
     public static final RegistrySupplier<FlowingFluid> XP_JUICE_SOURCE =
             FLUIDS.register("xp_juice", XpJuicePlatformHelper::createSourceFluid);
-
-    public static final RegistrySupplier<FlowingFluid> XP_JUICE_FLOWING =
-            FLUIDS.register("xp_juice_flowing", XpJuicePlatformHelper::createFlowingFluid);
 
     // Must be declared after SOURCE so the supplier resolves correctly.
     public static final RegistrySupplier<LiquidBlock> XP_JUICE_BLOCK =
@@ -1004,7 +1003,6 @@ public final class Registration {
     // ── Essences ──────────────────────────────────────────────────────────────────
 
     public static final Map<Essence, RegistrySupplier<FlowingFluid>> ESSENCE_SOURCES = new EnumMap<>(Essence.class);
-    public static final Map<Essence, RegistrySupplier<FlowingFluid>> ESSENCE_FLOWING = new EnumMap<>(Essence.class);
     public static final Map<Essence, RegistrySupplier<LiquidBlock>> ESSENCE_BLOCKS = new EnumMap<>(Essence.class);
     public static final Map<Essence, RegistrySupplier<BucketItem>> ESSENCE_BUCKETS = new EnumMap<>(Essence.class);
     public static final Map<Essence, RegistrySupplier<EssenceFilterItem>> ESSENCE_FILTERS = new EnumMap<>(Essence.class);
@@ -1015,7 +1013,6 @@ public final class Registration {
         for (Essence essence : Essence.values()) {
             String fluid = essence.fluidId();
             ESSENCE_SOURCES.put(essence, FLUIDS.register(fluid, () -> EssenceFluidPlatform.createSource(essence)));
-            ESSENCE_FLOWING.put(essence, FLUIDS.register(fluid + "_flowing", () -> EssenceFluidPlatform.createFlowing(essence)));
             ESSENCE_BLOCKS.put(essence, BLOCKS.register(fluid,
                     () -> new LiquidBlock(ESSENCE_SOURCES.get(essence).get(),
                             BlockBehaviour.Properties.of()
@@ -1101,7 +1098,7 @@ public final class Registration {
                         .mapColor(MapColor.NONE)
                         .strength(0.3f)
                         .explosionResistance(Float.MAX_VALUE)
-                        .sound(SoundType.GLASS)
+                        .sound(BlockSoundSets.GLASS)
                         .noOcclusion()
                         .isViewBlocking((s, r, p, aabb) -> false)));
     }
@@ -1135,7 +1132,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(DisenchanterBlockEntity::new, DISENCHANTER.get()));
 
     public static final RegistrySupplier<MenuType<DisenchanterMenu>> DISENCHANTER_MENU =
-            MENUS.register("disenchanter", () -> MenuRegistry.ofExtended(DisenchanterMenu::new));
+            MENUS.register("disenchanter", () -> MenuRegistry.ofExtended(DisenchanterMenu::new, BlockPos.STREAM_CODEC));
 
     // ── XP Powered Anvil ──────────────────────────────────────────────────────────
 
@@ -1145,7 +1142,7 @@ public final class Registration {
                             .setId(blockKey("anvil"))
                             .mapColor(MapColor.METAL)
                             .strength(5.0f, 1200.0f)
-                            .sound(SoundType.ANVIL)
+                            .sound(BlockSoundSets.ANVIL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> XP_ANVIL_ITEM =
@@ -1157,7 +1154,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(XpAnvilBlockEntity::new, XP_ANVIL.get()));
 
     public static final RegistrySupplier<MenuType<XpAnvilMenu>> XP_ANVIL_MENU =
-            MENUS.register("anvil", () -> MenuRegistry.ofExtended(XpAnvilMenu::new));
+            MENUS.register("anvil", () -> MenuRegistry.ofExtended(XpAnvilMenu::new, BlockPos.STREAM_CODEC));
 
     // ── Color Workstation ─────────────────────────────────────────────────────────
 
@@ -1167,7 +1164,7 @@ public final class Registration {
                             .setId(blockKey("color_workstation"))
                             .mapColor(MapColor.WOOD)
                             .strength(2.5f)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> COLOR_WORKSTATION_ITEM =
@@ -1179,7 +1176,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(ColorWorkstationBlockEntity::new, COLOR_WORKSTATION.get()));
 
     public static final RegistrySupplier<MenuType<ColorWorkstationMenu>> COLOR_WORKSTATION_MENU =
-            MENUS.register("color_workstation", () -> MenuRegistry.ofExtended(ColorWorkstationMenu::new));
+            MENUS.register("color_workstation", () -> MenuRegistry.ofExtended(ColorWorkstationMenu::new, BlockPos.STREAM_CODEC));
 
     // ── Incubator ─────────────────────────────────────────────────────────────────
 
@@ -1189,7 +1186,7 @@ public final class Registration {
                             .setId(blockKey("incubator"))
                             .mapColor(MapColor.QUARTZ)
                             .strength(0.8f)
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .noOcclusion()
                             .isViewBlocking((s, r, p, aabb) -> false)));
 
@@ -1202,7 +1199,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(IncubatorBlockEntity::new, INCUBATOR.get()));
 
     public static final RegistrySupplier<MenuType<IncubatorMenu>> INCUBATOR_MENU =
-            MENUS.register("incubator", () -> MenuRegistry.ofExtended(IncubatorMenu::new));
+            MENUS.register("incubator", () -> MenuRegistry.ofExtended(IncubatorMenu::new, BlockPos.STREAM_CODEC));
 
     // ── Experience Pylon ──────────────────────────────────────────────────────────
 
@@ -1213,7 +1210,7 @@ public final class Registration {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(0.3f, 1200.0f) // a tank's mining time, more blast resistance
                             .lightLevel(state -> 15)
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
                             .noOcclusion()
                             .pushReaction(PushReaction.IMMOVEABLE))); // a piston would split its halves
 
@@ -1227,7 +1224,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(ExperiencePylonBlockEntity::new, EXPERIENCE_PYLON.get()));
 
     public static final RegistrySupplier<MenuType<ExperiencePylonMenu>> EXPERIENCE_PYLON_MENU =
-            MENUS.register("experience_pylon", () -> MenuRegistry.ofExtended(ExperiencePylonMenu::new));
+            MENUS.register("experience_pylon", () -> MenuRegistry.ofExtended(ExperiencePylonMenu::new, BlockPos.STREAM_CODEC));
 
     // ── Experience Syringe ────────────────────────────────────────────────────────
 
@@ -1309,7 +1306,7 @@ public final class Registration {
                     () -> new PicnicBasketBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("picnic_basket"))
                             .strength(2.5f)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .noOcclusion()));
 
     public static final RegistrySupplier<PicnicBasketItem> PICNIC_BASKET_ITEM =
@@ -1370,7 +1367,7 @@ public final class Registration {
                     () -> new FilterScribingTerminalBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("filter_scribing_terminal"))
                             .strength(2.5f)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> FILTER_SCRIBING_TERMINAL_ITEM =
@@ -1394,7 +1391,7 @@ public final class Registration {
                     () -> new LogisticSorterBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("logistic_sorter"))
                             .strength(3.5f)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> LOGISTIC_SORTER_ITEM =
@@ -1416,7 +1413,7 @@ public final class Registration {
                     () -> new BlockBreakerBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("block_breaker"))
                             .strength(3.5f)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     /** Remembers how it was placed, for its side grid. */
@@ -1436,7 +1433,7 @@ public final class Registration {
                     () -> new OmniHopperBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("omnidirectional_hopper"))
                             .strength(3.5f)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> OMNI_HOPPER_ITEM =
@@ -1449,7 +1446,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(OmniHopperBlockEntity::new, OMNI_HOPPER.get()));
 
     public static final RegistrySupplier<MenuType<BlockBreakerMenu>> BLOCK_BREAKER_MENU =
-            MENUS.register("block_breaker", () -> MenuRegistry.ofExtended(BlockBreakerMenu::new));
+            MENUS.register("block_breaker", () -> MenuRegistry.ofExtended(BlockBreakerMenu::new, BlockPos.STREAM_CODEC));
 
     public static final RegistrySupplier<MenuType<OmniHopperMenu>> OMNI_HOPPER_MENU =
             MENUS.register("omnidirectional_hopper", () -> MenuRegistry.ofExtended(OmniHopperMenu::new, BlockPos.STREAM_CODEC));
@@ -1462,7 +1459,7 @@ public final class Registration {
                             .setId(blockKey("einstein_rosen_bridge"))
                             .lightLevel(state -> 11) // like a nether portal
                             .strength(3.5f)
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> EINSTEIN_ROSEN_BRIDGE_ITEM =
@@ -1520,7 +1517,7 @@ public final class Registration {
                             .setId(blockKey("upgrade_station"))
                             .mapColor(MapColor.WOOD)
                             .strength(2.5f)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .noOcclusion()
                             .isViewBlocking((s, r, p, aabb) -> false)));
 
@@ -1533,7 +1530,7 @@ public final class Registration {
                     () -> BlockEntityTypePlatform.create(UpgradeStationBlockEntity::new, UPGRADE_STATION.get()));
 
     public static final RegistrySupplier<MenuType<UpgradeStationMenu>> UPGRADE_STATION_MENU =
-            MENUS.register("upgrade_station", () -> MenuRegistry.ofExtended(UpgradeStationMenu::new));
+            MENUS.register("upgrade_station", () -> MenuRegistry.ofExtended(UpgradeStationMenu::new, BlockPos.STREAM_CODEC));
 
     // ── Toilet ────────────────────────────────────────────────────────────────────
 
@@ -1542,7 +1539,7 @@ public final class Registration {
                     () -> new ToiletBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("toilet"))
                             .strength(0.8f)
-                            .sound(SoundType.CALCITE)
+                            .sound(BlockSoundSets.CALCITE)
                             .noOcclusion()));
 
     public static final RegistrySupplier<BlockItem> TOILET_ITEM =
@@ -1557,11 +1554,11 @@ public final class Registration {
     // ── Giant Lawn Ornaments ─────────────────────────────────────────────────────
 
     public static final RegistrySupplier<GiantOrnamentBlock> GIANT_SKELETON_ORNAMENT =
-            registerGiantOrnament(GiantOrnament.SKELETON, SoundType.BONE_BLOCK);
+            registerGiantOrnament(GiantOrnament.SKELETON, BlockSoundSets.BONE_BLOCK);
     public static final RegistrySupplier<GiantOrnamentBlock> GIANT_HEROBRINE_ORNAMENT =
-            registerGiantOrnament(GiantOrnament.HEROBRINE, SoundType.STONE);
+            registerGiantOrnament(GiantOrnament.HEROBRINE, BlockSoundSets.STONE);
     public static final RegistrySupplier<GiantOrnamentBlock> GIANT_PLAYER_ORNAMENT =
-            registerGiantOrnament(GiantOrnament.PLAYER, SoundType.STONE);
+            registerGiantOrnament(GiantOrnament.PLAYER, BlockSoundSets.STONE);
 
     public static final RegistrySupplier<BlockItem> GIANT_SKELETON_ORNAMENT_ITEM =
             registerGiantOrnamentItem(GiantOrnament.SKELETON, GIANT_SKELETON_ORNAMENT);
@@ -1582,7 +1579,7 @@ public final class Registration {
                             GIANT_SKELETON_ORNAMENT.get(), GIANT_HEROBRINE_ORNAMENT.get(),
                             GIANT_PLAYER_ORNAMENT.get()));
 
-    private static RegistrySupplier<GiantOrnamentBlock> registerGiantOrnament(GiantOrnament ornament, SoundType sound) {
+    private static RegistrySupplier<GiantOrnamentBlock> registerGiantOrnament(GiantOrnament ornament, ResourceKey<BlockSoundSet> sound) {
         return BLOCKS.register(ornament.id(),
                 () -> new GiantOrnamentBlock(ornament, BlockBehaviour.Properties.of()
                         .setId(blockKey(ornament.id()))
@@ -1608,7 +1605,7 @@ public final class Registration {
                     () -> new HeadPikeBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("head_pike"))
                             .strength(1.0f)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .noOcclusion()
                             .pushReaction(PushReaction.POPPED)));
 
@@ -1631,7 +1628,7 @@ public final class Registration {
                     () -> new SkullLightHookBlock(BlockBehaviour.Properties.of()
                             .setId(blockKey("skull_light_hook"))
                             .strength(0.3f)
-                            .sound(SoundType.CHAIN)
+                            .sound(BlockSoundSets.CHAIN)
                             .noCollision()
                             .noOcclusion()
                             .pushReaction(PushReaction.POPPED)));

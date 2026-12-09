@@ -3,7 +3,7 @@ package net.bobofraggins.mobfarmingsupplies.worldgen;
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -56,7 +56,9 @@ public class DryLandJigsawStructure extends Structure {
         int top = generator.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
                 context.heightAccessor(), context.randomState()) - 1;
         NoiseColumn column = generator.getBaseColumn(x, z, context.heightAccessor(), context.randomState());
-        return !column.getBlock(top).getFluidState().isEmpty();
+        // 26.4's column only fills in solid and fluid blocks: a position it left empty is null.
+        var block = column.getBlock(top);
+        return block != null && !block.getFluidState().isEmpty();
     }
 
     @Override

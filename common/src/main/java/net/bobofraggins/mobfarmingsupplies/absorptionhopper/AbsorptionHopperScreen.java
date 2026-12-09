@@ -148,10 +148,13 @@ public class AbsorptionHopperScreen extends AbstractContainerScreen<AbsorptionHo
     // ── Rendering ────────────────────────────────────────────────────────────────
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
         renderFluidGauge(g);
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
         Component tooltip = pushPane.hoverTooltip();
         if (tooltip != null && menu.getCarried().isEmpty()) g.setTooltipForNextFrame(font, tooltip, mouseX, mouseY);
     }
@@ -194,13 +197,13 @@ public class AbsorptionHopperScreen extends AbstractContainerScreen<AbsorptionHo
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         g.text(font,
                 Component.translatable("container.inventory"),
                 AbsorptionHopperMenu.PLAYER_SLOT_LEFT,

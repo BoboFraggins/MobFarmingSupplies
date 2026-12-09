@@ -4,7 +4,6 @@ import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.bobofraggins.mobfarmingsupplies.tank.TankBlockEntityPlatform;
 import net.bobofraggins.mobfarmingsupplies.tank.TankBottleTransfer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -46,13 +45,13 @@ public class ExperiencePylonMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.access = ContainerLevelAccess.create(inv.player.level(), pos);
 
-        addSlot(new Slot(transferContainer, 0, FLUID_IN_X, FLUID_IN_Y) {
+        addSlot(new Slot(transferContainer, 0, FLUID_IN_X, FLUID_IN_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return TankBlockEntityPlatform.isFluidContainer(stack) || TankBottleTransfer.isBottle(stack);
             }
         });
-        addSlot(new Slot(transferContainer, 1, FLUID_OUT_X, FLUID_OUT_Y) {
+        addSlot(new Slot(transferContainer, 1, FLUID_OUT_X, FLUID_OUT_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -61,17 +60,17 @@ public class ExperiencePylonMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 
     /** Client side: the position comes over the network, the slots are a stand-in container. */
-    public ExperiencePylonMenu(int windowId, Inventory inv, FriendlyByteBuf buf) {
-        this(windowId, inv, buf.readBlockPos(), new SimpleContainer(2));
+    public ExperiencePylonMenu(int windowId, Inventory inv, BlockPos pos) {
+        this(windowId, inv, pos, new SimpleContainer(2));
     }
 
     public BlockPos getPos() {

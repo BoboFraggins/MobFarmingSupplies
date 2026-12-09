@@ -87,21 +87,24 @@ public class EssenceHopperScreen extends AbstractContainerScreen<EssenceHopperMe
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
         Component tooltip = pushPane.hoverTooltip();
         if (tooltip != null && menu.getCarried().isEmpty()) g.setTooltipForNextFrame(font, tooltip, mouseX, mouseY);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         // The Dialog draws the title.
         g.text(font, Component.translatable("container.inventory"), AbsorptionHopperMenu.PLAYER_SLOT_LEFT,
                 EssenceHopperMenu.INV_TOP - 10, 0xFF404040, false);

@@ -1,7 +1,7 @@
 package net.bobofraggins.mobfarmingsupplies.oresight;
 
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -12,7 +12,8 @@ import net.bobofraggins.mobfarmingsupplies.MobFarmingSuppliesCommon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -49,35 +50,17 @@ public final class OresightClient {
     private static final float LINE_WIDTH = 2.5f;
 
     /**
-     * Lines drawn over everything: vanilla's line pipeline with the depth test switched off. If
-     * vanilla's line snippet can't be found, vanilla's own lines (hidden behind blocks) are used.
+     * Lines drawn over everything: vanilla's line pipeline (26.4 builds it from a variant) with
+     * the depth test switched off and no order-independent transparency.
      */
-    public static final RenderPipeline PIPELINE = createPipeline();
+    private static final LineRenderPipelineVariant THROUGH_WALLS = new LineRenderPipelineVariant(
+            MobFarmingSuppliesCommon.MODID + "_oresight",
+            ColorTargetState.DEFAULT,
+            new DepthStencilState(CompareOp.ALWAYS_PASS, false),
+            false);
 
-    /**
-     * 26.3 keeps the line snippet private; Minecraft isn't obfuscated, so its name is the same in
-     * development and in release builds.
-     */
-    private static RenderPipeline createPipeline() {
-        try {
-            java.lang.reflect.Field field = RenderPipelines.class.getDeclaredField("LINES_SNIPPET");
-            field.setAccessible(true);
-            return RenderPipeline.builder((RenderPipeline.Snippet) field.get(null))
-                    .withLocation(Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "pipeline/oresight_lines"))
-                    .withColorTargetState(ColorTargetState.DEFAULT) // as vanilla's LINES adds to the snippet
-                    .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
-                    .build();
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            org.slf4j.LoggerFactory.getLogger(OresightClient.class)
-                    .warn("Oresight: no line snippet, outlines won't show through blocks", e);
-            return RenderPipelines.LINES;
-        }
-    }
-
-    /** Whether {@link #PIPELINE} is ours (and so must be registered with the game). */
-    public static boolean ownsPipeline() {
-        return PIPELINE != RenderPipelines.LINES;
-    }
+    public static final RenderPipeline PIPELINE =
+            RenderPipelines.lines(new RenderPipelines.LinesParameters(THROUGH_WALLS, null));
 
     private static RenderType renderType;
 
@@ -193,7 +176,7 @@ public final class OresightClient {
 
     private static RenderType renderType() {
         if (renderType == null) {
-            renderType = RenderType.create("mobfarmingsupplies_oresight_lines", RenderSetup.builder(PIPELINE)
+            renderType = RenderType.create("mobfarmingsupplies_oresight_lines", RenderSetup.nonOitBuilder(PIPELINE)
                     .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
                     .createRenderSetup());
         }

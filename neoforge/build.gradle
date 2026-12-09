@@ -59,7 +59,7 @@ dependencies {
 
     api "dev.architectury:architectury-neoforge:${architectury_version}"
 
-    compileOnly "maven.modrinth:jade:26.3.1+neoforge"
+    compileOnly "maven.modrinth:jade:26.4.1+neoforge"
     compileOnly "maven.modrinth:jei:k98tjGYK"
 
     // Curios soft dependency (26.3 builds are still betas).

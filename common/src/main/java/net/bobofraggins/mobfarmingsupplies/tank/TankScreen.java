@@ -4,10 +4,10 @@ import net.bobofraggins.mobfarmingsupplies.shared.ui.Dialog;
 import net.bobofraggins.mobfarmingsupplies.shared.ui.PlayerInventoryPane;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * Screen for the Tank's fill/drain UI.
@@ -51,13 +51,16 @@ public class TankScreen extends AbstractContainerScreen<TankMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
 
         int x = leftPos;
@@ -77,7 +80,7 @@ public class TankScreen extends AbstractContainerScreen<TankMenu> {
                 case 1  -> GHOST_BOTTLE;
                 default -> GHOST_SYRINGE;
             };
-            g.blit(RenderPipelines.GUI_TEXTURED, ghostTex,
+            g.blit(GuiPipeline.TEXTURED, ghostTex,
                     x + TankMenu.FLUID_IN_X, y + TankMenu.FLUID_IN_Y,
                     0, 0, 16, 16, 16, 16);
         }
@@ -85,11 +88,11 @@ public class TankScreen extends AbstractContainerScreen<TankMenu> {
         // Down-arrow between the two slots
         drawDownArrow(g, x + TankMenu.FLUID_IN_X, y + TankMenu.FLUID_IN_Y + 18);
 
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         // Title is drawn by Dialog; suppress the default title/inventory labels.
     }
 

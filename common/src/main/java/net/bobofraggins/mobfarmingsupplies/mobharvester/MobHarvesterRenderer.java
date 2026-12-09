@@ -346,7 +346,7 @@ public class MobHarvesterRenderer
         if (powered && level != null) {
             long gameTime = level.getGameTime();
             float frameTime = gameTime + partialTick;
-            float frameTicks = Float.isNaN(ls.lastFrameTime) ? 1f : Mth.clamp(frameTime - ls.lastFrameTime, 0f, 20f);
+            float frameTicks = Float.isNaN(ls.lastFrameTime) ? 1f : Math.clamp(frameTime - ls.lastFrameTime, 0f, 20f);
             ls.lastFrameTime = frameTime;
 
             // ── Late October: keep watching the nearest player ──────────────────────

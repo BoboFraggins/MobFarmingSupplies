@@ -12,9 +12,4 @@ public final class EssenceFluidPlatform {
     public static FlowingFluid createSource(Essence essence) {
         throw new AssertionError("Missing platform implementation");
     }
-
-    @ExpectPlatform
-    public static FlowingFluid createFlowing(Essence essence) {
-        throw new AssertionError("Missing platform implementation");
-    }
 }

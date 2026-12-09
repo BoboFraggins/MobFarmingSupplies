@@ -52,7 +52,7 @@ public class EssenceHopperMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.access = ContainerLevelAccess.create(playerInv.player.level(), pos);
 
-        addSlot(new Slot(items, EssenceHopperBlockEntity.UPGRADE_SLOT, FluidGaugePane.SLOT_X, UPGRADE_Y) {
+        addSlot(new Slot(items, EssenceHopperBlockEntity.UPGRADE_SLOT, FluidGaugePane.SLOT_X, UPGRADE_Y, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(MFSTags.Items.ESSENCE_FILTERS);
@@ -66,11 +66,11 @@ public class EssenceHopperMenu extends AbstractContainerMenu {
         int left = AbsorptionHopperMenu.PLAYER_SLOT_LEFT;
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, left + col * 18, INV_TOP + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, left + col * 18, INV_TOP + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, left + col * 18, HOTBAR_TOP));
+            addSlot(new Slot(playerInv, col, left + col * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 

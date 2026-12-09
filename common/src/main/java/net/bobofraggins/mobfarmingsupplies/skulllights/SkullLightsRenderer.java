@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.util.CommonColors;
 
 /**
  * Draws a String of Skull Lights from its origin hook: a black cord sagging to the far hook (or,
@@ -84,7 +85,7 @@ public class SkullLightsRenderer implements BlockEntityRenderer<SkullLightHookBl
         state.cord = points;
         state.cordLight = LightCoordsUtil.getLightCoords(level, BlockPos.containing(from.lerp(to, 0.5)));
 
-        int tint = lights.lit() ? ARGB.srgbLerp(TINT_STRENGTH, 0xFFFFFFFF, ARGB.opaque(lights.color().getTextureDiffuseColor())) : -1;
+        int tint = lights.lit() ? ARGB.srgbLerp(TINT_STRENGTH, 0xFFFFFFFF, ARGB.opaque(CommonColors.TEXTURE_TINT_COLORS.pick(lights.color()))) : -1;
         for (SkullLightsCurve.Hang hang : SkullLightsCurve.hangs(from, to)) {
             float yaw = facing(hang.tangent(), away);
             int light = lights.lit() ? FULL_BRIGHT : LightCoordsUtil.getLightCoords(level, BlockPos.containing(hang.skullCentre()));

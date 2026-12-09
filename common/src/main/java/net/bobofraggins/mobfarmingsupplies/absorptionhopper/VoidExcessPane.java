@@ -56,7 +56,7 @@ class VoidExcessPane implements IDialogPane {
         boolean on = !be.isVoidExcess();
         be.setVoidExcess(on); // show the change now; the server's block update confirms it
         NetworkManager.sendToServer(new SetVoidExcessPacket(pos, on));
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f, 0.25f));
         return true;
     }
 

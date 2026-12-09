@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Where a giant lawn ornament's head is looking. Client only: every tick the head turns part of
@@ -68,8 +69,8 @@ public class GiantOrnamentBlockEntity extends BlockEntity {
             double dx = player.getX() - cx, dy = player.getEyeY() - eyeY, dz = player.getZ() - cz;
             float bodyYaw = state.getValue(GiantOrnamentBlock.FACING).toYRot();
             float worldYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
-            targetYaw = Mth.clamp(Mth.wrapDegrees(worldYaw - bodyYaw), -MAX_HEAD_YAW, MAX_HEAD_YAW);
-            targetPitch = Mth.clamp((float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))),
+            targetYaw = Math.clamp(Mth.wrapDegrees(worldYaw - bodyYaw), -MAX_HEAD_YAW, MAX_HEAD_YAW);
+            targetPitch = Math.clamp((float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))),
                     -MAX_HEAD_PITCH, MAX_HEAD_PITCH);
         }
         be.headYaw += Mth.wrapDegrees(targetYaw - be.headYaw) * TURN_PER_TICK;
@@ -131,7 +132,7 @@ public class GiantOrnamentBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

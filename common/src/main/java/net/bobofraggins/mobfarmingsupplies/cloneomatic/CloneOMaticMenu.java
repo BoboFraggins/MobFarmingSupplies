@@ -83,7 +83,7 @@ public class CloneOMaticMenu extends AbstractContainerMenu {
         } else {
             // Fallback: empty dummy slots (shouldn't happen in practice)
             for (int i = 0; i < CloneOMaticBlockEntity.DNA_SLOTS; i++) {
-                addSlot(new Slot(new SimpleContainer(1), 0, 0, 0));
+                addSlot(new Slot(new SimpleContainer(1), 0, 0, 0, Slot.Section.CONTAINER));
             }
         }
         addPlayerSlots(playerInv);
@@ -94,7 +94,7 @@ public class CloneOMaticMenu extends AbstractContainerMenu {
     /** A slot that accepts only {@link DnaSampleItem} stacks. */
     private static class DnaSampleSlot extends Slot {
         DnaSampleSlot(SimpleContainer container, int index, int x, int y) {
-            super(container, index, x, y);
+            super(container, index, x, y, Slot.Section.CONTAINER);
         }
 
         @Override
@@ -120,12 +120,12 @@ public class CloneOMaticMenu extends AbstractContainerMenu {
                 addSlot(new Slot(playerInv,
                         col + row * 9 + 9,
                         SLOT_LEFT + col * 18,
-                        INV_TOP + row * 18));
+                        INV_TOP + row * 18, Slot.Section.INVENTORY));
             }
         }
         // Hotbar
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, SLOT_LEFT + col * 18, HOTBAR_TOP));
+            addSlot(new Slot(playerInv, col, SLOT_LEFT + col * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 

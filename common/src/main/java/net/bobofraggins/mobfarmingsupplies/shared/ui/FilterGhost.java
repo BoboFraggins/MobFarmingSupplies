@@ -2,9 +2,9 @@ package net.bobofraggins.mobfarmingsupplies.shared.ui;
 
 import net.bobofraggins.mobfarmingsupplies.MobFarmingSuppliesCommon;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * A pale Item Filter (or Blank Filter) drawn in an empty filter slot, so it shows what goes there
@@ -37,7 +37,7 @@ public final class FilterGhost {
     }
 
     private static void draw(GuiGraphicsExtractor g, Identifier texture, int x, int y) {
-        g.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, 16, 16, TEXTURE_SIZE, TEXTURE_SIZE,
+        g.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, 16, 16, TEXTURE_SIZE, TEXTURE_SIZE,
                 TEXTURE_SIZE, TEXTURE_SIZE);
     }
 }

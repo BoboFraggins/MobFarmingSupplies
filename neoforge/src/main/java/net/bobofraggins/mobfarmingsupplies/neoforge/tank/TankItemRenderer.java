@@ -117,7 +117,7 @@ public class TankItemRenderer implements SpecialModelRenderer<TankContents> {
         int fa = (fluidTint >> 24) & 0xFF;
         if (fa == 0) fa = 77;
 
-        int fluidLight = fluid.getFluidType().getLightLevel() > 0 ? 0xF000F0 : packedLight;
+        int fluidLight = fluid.getFluid().getExtendedProperties().getLightEmission() > 0 ? 0xF000F0 : packedLight;
         float fillTop = TankRenderer.FLOOR + fillFrac * TankRenderer.H;
         float uL = sprite.getU0(), uR = sprite.getU1();
         float vT = sprite.getV0();

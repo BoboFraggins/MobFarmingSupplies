@@ -9,17 +9,17 @@ import net.bobofraggins.mobfarmingsupplies.enderinhibitor.InhibitorItemRenderer;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.bobofraggins.mobfarmingsupplies.neoforge.client.ClientRegistrations;
 
 public final class EnderInhibitorClientEvents {
 
     private EnderInhibitorClientEvents() {}
 
     @SubscribeEvent
-    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void onRegisterRenderers(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.renderers(registerEvent);
+        if (event == null) return;
         event.registerBlockEntityRenderer(
                 Registration.ENDER_INHIBITOR_BE_TYPE.get(),
                 EnderInhibitorBlockEntityRenderer::new);
@@ -35,7 +35,9 @@ public final class EnderInhibitorClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRegisterSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
+    public static void onRegisterSpecialModelRenderers(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.specialModelRenderers(registerEvent);
+        if (event == null) return;
         event.register(Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "inhibitor_item"),
                 InhibitorItemRenderer.Unbaked.MAP_CODEC);
         event.register(Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "gui_backdrop"),
@@ -43,7 +45,9 @@ public final class EnderInhibitorClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRegisterItemModels(RegisterItemModelsEvent event) {
+    public static void onRegisterItemModels(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.itemModels(registerEvent);
+        if (event == null) return;
         event.register(Identifier.fromNamespaceAndPath(MobFarmingSuppliesCommon.MODID, "animated"),
                 AnimatedItemModel.Unbaked.MAP_CODEC);
     }
@@ -51,7 +55,9 @@ public final class EnderInhibitorClientEvents {
     // NeoForge's RegisterMenuScreensEvent has already fired by the time the common
     // MenuScreenRegistry.registerScreenFactory call runs, so register here directly.
     @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+    public static void onRegisterMenuScreens(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.menuScreens(registerEvent);
+        if (event == null) return;
         event.register(Registration.ENDER_INHIBITOR_MENU.get(), EnderInhibitorScreen::new);
     }
 }

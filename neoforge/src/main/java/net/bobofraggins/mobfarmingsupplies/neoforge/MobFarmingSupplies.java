@@ -43,7 +43,7 @@ public class MobFarmingSupplies {
 
     public MobFarmingSupplies(IEventBus modEventBus, ModContainer modContainer) {
         NeoForgeOnlyRegistration.register(modEventBus);
-        modContainer.registerConfig(ModConfig.Type.SERVER, MFSServerConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, MFSServerConfig.SPEC);
 
         // EnderTeleport suppression — NeoForge-specific (no Architectury equivalent)
         NeoForge.EVENT_BUS.register(NeoForgeEnderInhibitorEvents.class);
@@ -75,7 +75,6 @@ public class MobFarmingSupplies {
             modEventBus.addListener((FMLClientSetupEvent e) -> MobFarmingSuppliesCommonClient.init());
             // NeoForge-specific client events (renderers, standalone models, NeoForge fluid rendering, etc.)
             modEventBus.register(EnderInhibitorClientEvents.class);
-            modEventBus.addListener(net.bobofraggins.mobfarmingsupplies.neoforge.oresight.OresightClientEvents::onRegisterPipelines);
             NeoForge.EVENT_BUS.addListener(net.bobofraggins.mobfarmingsupplies.neoforge.oresight.OresightClientEvents::onRenderLevel);
             modEventBus.register(FilterScribingTerminalClientEvents.class);
             modEventBus.register(LogisticSorterClientEvents.class);

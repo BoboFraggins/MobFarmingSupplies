@@ -6,7 +6,6 @@ import net.bobofraggins.mobfarmingsupplies.shared.sides.SideOriented;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * The side-configuration grid shared by the Absorption Hopper, Logistic Sorter, Omnidirectional
@@ -131,7 +131,7 @@ public class SideGridPane implements IDialogPane {
             g.fill(bx, by + BUTTON_SIZE, bx + BUTTON_SIZE + 1, by + BUTTON_SIZE + 1, COLOR_DARK);
             g.fill(bx + BUTTON_SIZE, by, bx + BUTTON_SIZE + 1, by + BUTTON_SIZE, COLOR_DARK);
             if (style.sprite() != null) {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, style.sprite(), bx + 1, by + 1, BUTTON_SIZE - 2, BUTTON_SIZE - 2);
+                g.blitSprite(GuiPipeline.TEXTURED, style.sprite(), bx + 1, by + 1, BUTTON_SIZE - 2, BUTTON_SIZE - 2);
             } else {
                 g.fill(bx + 1, by + 1, bx + BUTTON_SIZE - 1, by + BUTTON_SIZE - 1,
                         style.fillColor() == 0 ? COLOR_BODY : style.fillColor());
@@ -153,7 +153,7 @@ public class SideGridPane implements IDialogPane {
             if (x >= bx && x < bx + BUTTON_SIZE && y >= by && y < by + BUTTON_SIZE) {
                 model.cycle(layout[cell]);
                 Minecraft.getInstance().getSoundManager()
-                        .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+                        .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f, 0.25f));
                 return true;
             }
         }

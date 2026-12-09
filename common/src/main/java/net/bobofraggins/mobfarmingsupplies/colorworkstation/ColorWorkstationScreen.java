@@ -35,13 +35,16 @@ public class ColorWorkstationScreen extends AbstractContainerScreen<ColorWorksta
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
         int x = leftPos;
         int y = topPos;
@@ -55,7 +58,8 @@ public class ColorWorkstationScreen extends AbstractContainerScreen<ColorWorksta
             }
         }
         drawGauge(g, x + ColorWorkstationMenu.GAUGE_X, y + ColorWorkstationMenu.GAUGE_Y);
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
+        extractMfsTooltip(g, g.mouseX(), g.mouseY());
     }
 
     /** The buffer: a sunken bar filling from the bottom in Essence of Color's cycling hue. */
@@ -77,8 +81,7 @@ public class ColorWorkstationScreen extends AbstractContainerScreen<ColorWorksta
     }
 
     /** The buffer's amount and how many dyes it makes, on hover. */
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractMfsTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         int gx = leftPos + ColorWorkstationMenu.GAUGE_X, gy = topPos + ColorWorkstationMenu.GAUGE_Y;
         if (mouseX >= gx && mouseX < gx + ColorWorkstationMenu.GAUGE_W
                 && mouseY >= gy && mouseY < gy + ColorWorkstationMenu.GAUGE_H) {
@@ -92,11 +95,10 @@ public class ColorWorkstationScreen extends AbstractContainerScreen<ColorWorksta
                     mouseX, mouseY);
             return;
         }
-        super.extractTooltip(g, mouseX, mouseY);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         // The Dialog draws the title.
     }
 }

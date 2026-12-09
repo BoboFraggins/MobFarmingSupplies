@@ -80,7 +80,7 @@ public class MobHarvesterMenu extends AbstractContainerMenu {
             addUpgradeSlots(be.getUpgrades());
         } else {
             for (int i = 0; i < MobHarvesterBlockEntity.UPGRADE_SLOTS; i++) {
-                addSlot(new Slot(new SimpleContainer(1), 0, 0, 0));
+                addSlot(new Slot(new SimpleContainer(1), 0, 0, 0, Slot.Section.CONTAINER));
             }
         }
         addPlayerSlots(playerInv);
@@ -103,11 +103,11 @@ public class MobHarvesterMenu extends AbstractContainerMenu {
                 addSlot(new Slot(playerInv,
                         col + row * 9 + 9,
                         SLOT_LEFT + col * 18,
-                        INV_TOP + row * 18));
+                        INV_TOP + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, SLOT_LEFT + col * 18, HOTBAR_TOP));
+            addSlot(new Slot(playerInv, col, SLOT_LEFT + col * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 
@@ -164,7 +164,7 @@ public class MobHarvesterMenu extends AbstractContainerMenu {
 
         HarvesterUpgradeSlot(SimpleContainer container, int slotIndex,
                           HarvesterUpgradeItem.UpgradeType type, int x, int y) {
-            super(container, slotIndex, x, y);
+            super(container, slotIndex, x, y, Slot.Section.CONTAINER);
             this.type = type;
         }
 

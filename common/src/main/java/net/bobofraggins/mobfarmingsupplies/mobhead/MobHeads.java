@@ -41,7 +41,7 @@ public final class MobHeads {
     private static final List<String> MOD_HEAD_IDS = List.of(
             "allay", "armadillo", "axolotl", "bat", "bee", "blaze", "bogged", "breeze", "camel",
             "camel_husk", "cat", "cave_spider", "chicken", "cod", "copper_golem", "cow", "creaking",
-            "dolphin", "donkey", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog",
+            "dolphin", "donkey", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog", "frostbite",
             "ghast", "glow_squid", "goat", "guardian", "happy_ghast", "hoglin", "horse", "husk", "illusioner",
             "iron_golem", "llama", "magma_cube", "mooshroom", "mule", "nautilus", "ocelot", "panda", "parched",
             "parrot", "phantom", "pig", "piglin_brute", "pillager", "polar_bear", "pufferfish", "rabbit",

@@ -73,13 +73,16 @@ public class FilterScribingTerminalScreen extends AbstractContainerScreen<Filter
     // ── Rendering ────────────────────────────────────────────────────────────────
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
         int inputX = leftPos + FilterScribingTerminalMenu.INPUT_X;
         int outputX = leftPos + FilterScribingTerminalMenu.OUTPUT_X;
@@ -89,7 +92,7 @@ public class FilterScribingTerminalScreen extends AbstractContainerScreen<Filter
         // Ghosts while empty: a Blank Filter goes in, an Item Filter comes out.
         if (!menu.getSlot(FilterScribingTerminalMenu.INPUT_SLOT).hasItem()) FilterGhost.drawBlank(g, inputX, slotY);
         if (!menu.getSlot(FilterScribingTerminalMenu.OUTPUT_SLOT).hasItem()) FilterGhost.draw(g, outputX, slotY);
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
 
         ItemStack ghost = controls.getGhostItem();
         if (!ghost.isEmpty() && menu.getCarried().isEmpty() && getGhostSlotArea().contains(mouseX, mouseY)) {
@@ -98,7 +101,7 @@ public class FilterScribingTerminalScreen extends AbstractContainerScreen<Filter
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         // Title is drawn by Dialog; suppress the default title/inventory labels.
     }
 

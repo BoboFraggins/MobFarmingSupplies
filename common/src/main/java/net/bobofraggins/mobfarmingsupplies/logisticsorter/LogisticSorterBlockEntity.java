@@ -29,6 +29,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Logistic Sorter: moves items from its INPUT sides to a MATCH side if they pass its Item
@@ -232,7 +233,7 @@ public class LogisticSorterBlockEntity extends BlockEntity implements SideOrient
     // ── Client sync ───────────────────────────────────────────────────────────────
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

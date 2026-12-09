@@ -33,11 +33,11 @@ public final class TankBlockItemPlatformImpl {
         BlockState state = level.getBlockState(pos);
         boolean placed;
         if (state.getBlock() instanceof LiquidBlockContainer lbc) {
-            if (!lbc.canPlaceLiquid(player, level, pos, state, fluid)) return null;
-            lbc.placeLiquid(level, pos, state, flowing.getSource(false));
+            if (!lbc.canPlaceLiquid(player, level, pos, state, fluid.defaultFluidState())) return null;
+            lbc.placeLiquid(level, pos, state, flowing.getSource());
             placed = true;
         } else if (level.isEmptyBlock(pos) || state.canBeReplaced()) {
-            level.setBlock(pos, flowing.getSource(false).createLegacyBlock(), 11);
+            level.setBlock(pos, flowing.getSource().createLegacyBlock(), 11);
             level.gameEvent(player, GameEvent.FLUID_PLACE, pos);
             placed = true;
         } else {

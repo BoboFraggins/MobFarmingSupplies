@@ -63,7 +63,7 @@ public class LogisticSorterMenu extends AbstractContainerMenu {
         this.installedFilters = countFilters();
 
         for (int i = 0; i < FILTERS; i++) {
-            addSlot(new Slot(filters, i, FILTER_LEFT + i * 18, FILTER_TOP) {
+            addSlot(new Slot(filters, i, FILTER_LEFT + i * 18, FILTER_TOP, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return SorterFilters.isFilter(stack);
@@ -77,11 +77,11 @@ public class LogisticSorterMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, PLAYER_SLOT_LEFT + col * 18, INV_TOP + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, PLAYER_SLOT_LEFT + col * 18, INV_TOP + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, PLAYER_SLOT_LEFT + col * 18, HOTBAR_TOP));
+            addSlot(new Slot(inv, col, PLAYER_SLOT_LEFT + col * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 

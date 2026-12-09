@@ -6,7 +6,7 @@ import java.util.Optional;
 import net.bobofraggins.mobfarmingsupplies.dna.DnaSamplePackItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -66,10 +66,10 @@ final class MobDisplay {
         float scale = Math.min(MAX_SCALE, (y1 - y0 - 4) / Math.max(size, 0.1f));
         Vector2f topLeft = graphics.pose().transformPosition(x0, y0, new Vector2f());
         Vector2f bottomRight = graphics.pose().transformPosition(x1, y1, new Vector2f());
-        Vector2f mouse = graphics.pose().transformPosition((float) mouseX, (float) mouseY, new Vector2f());
         float guiScale = (bottomRight.x - topLeft.x) / (x1 - x0);
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics,
+        // 26.4 reads the mouse from the graphics itself.
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics,
                 Math.round(topLeft.x), Math.round(topLeft.y), Math.round(bottomRight.x), Math.round(bottomRight.y),
-                Math.round(scale * guiScale), 0.0625f, mouse.x, mouse.y, mob);
+                scale * guiScale, 0.0625f, mob);
     }
 }

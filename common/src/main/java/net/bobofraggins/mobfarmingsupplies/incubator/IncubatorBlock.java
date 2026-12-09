@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.bobofraggins.mobfarmingsupplies.shared.menu.ExtendedMenus;
 
 /**
  * The XP Powered Incubator. Right-click opens its window, and its lid. The block model is the base ({@code block/incubator_base}: the bowl and its
@@ -114,7 +115,7 @@ public class IncubatorBlock extends BaseEntityBlock {
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IncubatorBlockEntity be
                 && player instanceof ServerPlayer sp) {
-            MenuRegistry.openExtendedMenu(sp, be, buf -> buf.writeBlockPos(pos));
+            ExtendedMenus.openAt(sp, be, pos);
         }
         return InteractionResult.SUCCESS;
     }

@@ -1,5 +1,11 @@
 # Mob Farming Supplies
 
+## 26.4.0.0
+
+* First release for Minecraft 26.4
+* Added Frostbites to the Rare Hostile and Baby DNA sample packs
+* Added Frostbite heads from Beheading and Guillotine
+
 ## 26.3.0.9, 26.2.0.10, 26.1.2.12, 1.21.1.4
 
 * Fixed keybind registration ordering on Neoforge

@@ -96,9 +96,7 @@ public class TankRenderer
         state.fa = (tint >> 24) & 0xFF;
         if (state.fa == 0) state.fa = 77; // default semi-transparency for fluids without alpha
 
-        // getFluidType() is NeoForge-specific; convert via FluidStackHooksForge
-        state.fluidLight = FluidStackHooksForge.toForge(fluid.copyWithAmount(1))
-                .getFluidType().getLightLevel() > 0 ? 0xF000F0 : state.lightCoords;
+        state.fluidLight = fluid.getFluid().getExtendedProperties().getLightEmission() > 0 ? 0xF000F0 : state.lightCoords;
         state.uL = sprite.getU0();
         state.uR = sprite.getU1();
         state.vT = sprite.getV0();

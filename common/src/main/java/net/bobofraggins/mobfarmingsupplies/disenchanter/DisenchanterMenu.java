@@ -2,7 +2,6 @@ package net.bobofraggins.mobfarmingsupplies.disenchanter;
 
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -54,8 +53,8 @@ public class DisenchanterMenu extends AbstractContainerMenu {
     }
 
     /** Client side: the position comes over the network; the slots and data are synced in. */
-    public DisenchanterMenu(int windowId, Inventory inv, FriendlyByteBuf buf) {
-        this(windowId, inv, buf.readBlockPos(), new SimpleContainer(DisenchanterBlockEntity.SLOTS),
+    public DisenchanterMenu(int windowId, Inventory inv, BlockPos pos) {
+        this(windowId, inv, pos, new SimpleContainer(DisenchanterBlockEntity.SLOTS),
                 new SimpleContainerData(3));
     }
 
@@ -64,7 +63,7 @@ public class DisenchanterMenu extends AbstractContainerMenu {
         this.data = data;
         this.access = ContainerLevelAccess.create(inv.player.level(), pos);
 
-        addSlot(new Slot(items, DisenchanterBlockEntity.ITEM, ITEM_X, ITEM_Y) {
+        addSlot(new Slot(items, DisenchanterBlockEntity.ITEM, ITEM_X, ITEM_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return DisenchanterBlockEntity.isDisenchantable(stack);
@@ -75,13 +74,13 @@ public class DisenchanterMenu extends AbstractContainerMenu {
                 return 1;
             }
         });
-        addSlot(new Slot(items, DisenchanterBlockEntity.BOOK, BOOK_X, ROW_Y) {
+        addSlot(new Slot(items, DisenchanterBlockEntity.BOOK, BOOK_X, ROW_Y, Slot.Section.SECOND_INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return DisenchanterBlockEntity.isBook(stack);
             }
         });
-        addSlot(new Slot(items, DisenchanterBlockEntity.OUTPUT, OUTPUT_X, ROW_Y) {
+        addSlot(new Slot(items, DisenchanterBlockEntity.OUTPUT, OUTPUT_X, ROW_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -89,11 +88,11 @@ public class DisenchanterMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
         addDataSlots(data);
     }

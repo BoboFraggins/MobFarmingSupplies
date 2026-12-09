@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Omnidirectional Hopper: moves items, fluids, energy and (on NeoForge, with Mekanism) chemicals
@@ -242,7 +243,7 @@ public class OmniHopperBlockEntity extends BlockEntity implements SideOriented, 
     // ── Client sync ───────────────────────────────────────────────────────────────
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

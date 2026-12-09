@@ -34,6 +34,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Block entity for the Absorption Hopper.
@@ -386,7 +387,7 @@ public class AbsorptionHopperBlockEntity extends BlockEntity implements SideOrie
     // ── Client sync ───────────────────────────────────────────────────────────────
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

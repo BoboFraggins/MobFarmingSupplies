@@ -96,13 +96,13 @@ public class FilterScribingTerminalMenu extends AbstractContainerMenu {
         this.terminal = terminal;
         this.input = input;
 
-        addSlot(new Slot(input, 0, INPUT_X, SLOT_Y) {
+        addSlot(new Slot(input, 0, INPUT_X, SLOT_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(Registration.BLANK_FILTER.get());
             }
         });
-        addSlot(new Slot(result, 0, OUTPUT_X, SLOT_Y) {
+        addSlot(new Slot(result, 0, OUTPUT_X, SLOT_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -118,11 +118,11 @@ public class FilterScribingTerminalMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(playerInv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 

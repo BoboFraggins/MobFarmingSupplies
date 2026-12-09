@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderGetter;
 
 /**
  * The XP Powered Incubator: a sample and four rows. Each row bakes its input into what its
@@ -221,7 +222,7 @@ public class IncubatorBlockEntity extends TankBlockEntity {
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, IncubatorBlockEntity be) {
         be.prevOpenness = be.openness;
-        be.openness = Mth.clamp(be.openness + (be.open ? SWING_PER_TICK : -SWING_PER_TICK), 0f, 1f);
+        be.openness = Math.clamp(be.openness + (be.open ? SWING_PER_TICK : -SWING_PER_TICK), 0f, 1f);
     }
 
     // ── What shows inside ──────────────────────────────────────────────────────
@@ -393,7 +394,7 @@ public class IncubatorBlockEntity extends TankBlockEntity {
      * or the tank; the window sends those.
      */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean(TAG_OPEN, open);
         tag.putInt(TAG_SHOWN, shown);

@@ -36,6 +36,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.bobofraggins.mobfarmingsupplies.shared.menu.ExtendedMenus;
 
 /**
  * The Color Workstation: a workbench base with a tank of Essence of Color on it, two blocks tall.
@@ -146,7 +147,7 @@ public class ColorWorkstationBlock extends BaseEntityBlock {
         if (!level.isClientSide() && blockEntity(level, pos, state) instanceof ColorWorkstationBlockEntity be
                 && player instanceof ServerPlayer sp) {
             BlockPos lower = be.getBlockPos();
-            MenuRegistry.openExtendedMenu(sp, be, buf -> buf.writeBlockPos(lower));
+            ExtendedMenus.openAt(sp, be, lower);
         }
         return InteractionResult.SUCCESS;
     }

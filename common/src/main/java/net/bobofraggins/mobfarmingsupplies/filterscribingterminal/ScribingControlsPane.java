@@ -117,7 +117,7 @@ public class ScribingControlsPane implements IDialogPane {
         this.rows = List.copyOf(rows);
         this.isNot = isNot;
         this.selectedRow = selectedRow;
-        this.scrollOffset = Mth.clamp(selectedRow - (VISIBLE_ROWS - 1), 0, maxScroll());
+        this.scrollOffset = Math.clamp(selectedRow - (VISIBLE_ROWS - 1), 0, maxScroll());
     }
 
     // ── IDialogPane ───────────────────────────────────────────────────────────────
@@ -194,7 +194,7 @@ public class ScribingControlsPane implements IDialogPane {
     @Override
     public boolean mouseScrolled(double x, double y, double dx, double dy) {
         if (!inList(x, y) || dy == 0) return false;
-        scrollOffset = Mth.clamp(scrollOffset - (int) Math.signum(dy), 0, maxScroll());
+        scrollOffset = Math.clamp(scrollOffset - (int) Math.signum(dy), 0, maxScroll());
         return true;
     }
 
@@ -259,7 +259,7 @@ public class ScribingControlsPane implements IDialogPane {
     private void scrollToMouse(double y) {
         int trackH = LIST_H - 2;
         double frac = (y - LIST_Y - 1 - thumbH() / 2.0) / Math.max(trackH - thumbH(), 1);
-        scrollOffset = Mth.clamp((int) Math.round(frac * maxScroll()), 0, maxScroll());
+        scrollOffset = Math.clamp((int) Math.round(frac * maxScroll()), 0, maxScroll());
     }
 
     private static void drawInset(GuiGraphicsExtractor g, int x, int y, int w, int h) {
@@ -271,6 +271,6 @@ public class ScribingControlsPane implements IDialogPane {
     }
 
     private static void playClick() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f, 0.25f));
     }
 }

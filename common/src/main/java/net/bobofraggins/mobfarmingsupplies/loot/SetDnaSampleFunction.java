@@ -58,4 +58,9 @@ public class SetDnaSampleFunction extends LootItemConditionalFunction {
     public MapCodec<SetDnaSampleFunction> codec() {
         return CODEC;
     }
+
+    @Override
+    protected void validateCustom(net.minecraft.world.level.storage.loot.ValidationContext context) {
+        // Nothing beyond the conditions, which the base class validates.
+    }
 }

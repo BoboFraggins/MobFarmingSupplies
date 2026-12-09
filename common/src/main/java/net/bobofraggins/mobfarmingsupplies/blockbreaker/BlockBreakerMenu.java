@@ -3,7 +3,6 @@ package net.bobofraggins.mobfarmingsupplies.blockbreaker;
 import net.bobofraggins.mobfarmingsupplies.omnihopper.OmniHopperMenu;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,8 +22,8 @@ public class BlockBreakerMenu extends OmniHopperMenu {
     }
 
     /** Client-side constructor (via MenuRegistry.ofExtended). */
-    public BlockBreakerMenu(int syncId, Inventory inv, FriendlyByteBuf buf) {
-        this(syncId, inv, buf.readBlockPos(), new SimpleContainer(BlockBreakerBlockEntity.FILTER_SLOTS));
+    public BlockBreakerMenu(int syncId, Inventory inv, BlockPos pos) {
+        this(syncId, inv, pos, new SimpleContainer(BlockBreakerBlockEntity.FILTER_SLOTS));
     }
 
     private BlockBreakerMenu(int syncId, Inventory inv, BlockPos pos, Container filters) {

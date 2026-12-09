@@ -127,7 +127,7 @@ public class TankBlockItem extends BlockItem {
         if (!c.storedFluid().isEmpty() && c.amount() >= BUCKET_VOLUME) {
             Fluid fluid = c.storedFluid().getFluid();
             boolean isLiquidContainer = state.getBlock() instanceof LiquidBlockContainer lbc
-                    && lbc.canPlaceLiquid(player, level, pos, state, fluid);
+                    && lbc.canPlaceLiquid(player, level, pos, state, fluid.defaultFluidState());
             BlockPos targetPos = isLiquidContainer ? pos : pos.relative(face);
 
             if (!level.isClientSide()) {

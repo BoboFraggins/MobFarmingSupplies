@@ -70,7 +70,7 @@ public class PicnicBasketMenu extends AbstractContainerMenu {
     /** Only accepts items with a {@link DataComponents#FOOD} component — matches the source mod. */
     private static class FoodSlot extends Slot {
         FoodSlot(Container container, int index, int x, int y) {
-            super(container, index, x, y);
+            super(container, index, x, y, Slot.Section.CONTAINER);
         }
 
         @Override
@@ -82,11 +82,11 @@ public class PicnicBasketMenu extends AbstractContainerMenu {
     private void addPlayerSlots(Inventory playerInv) {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, PLAYER_SLOT_LEFT + col * 18, INV_TOP + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, PLAYER_SLOT_LEFT + col * 18, INV_TOP + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, PLAYER_SLOT_LEFT + col * 18, HOTBAR_TOP));
+            addSlot(new Slot(playerInv, col, PLAYER_SLOT_LEFT + col * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 

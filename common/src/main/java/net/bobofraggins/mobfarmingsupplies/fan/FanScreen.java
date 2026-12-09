@@ -6,12 +6,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * GUI screen for the Fan.
@@ -97,29 +97,32 @@ public class FanScreen extends AbstractContainerScreen<FanMenu> {
     // ── Rendering ────────────────────────────────────────────────────────────────
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
 
         for (int i = 0; i < FanBlockEntity.UPGRADE_SLOTS; i++) {
             if (menu.getSlot(i).getItem().isEmpty()) {
-                g.blit(RenderPipelines.GUI_TEXTURED, GHOST_UPGRADES[i],
+                g.blit(GuiPipeline.TEXTURED, GHOST_UPGRADES[i],
                         leftPos + FanMenu.UPGRADE_X_START + i * 18,
                         topPos + FanMenu.UPGRADE_TOP,
                         0, 0, 16, 16, 16, 16);
             }
         }
 
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         // Title is drawn by Dialog; render the "Inventory" label above player slots.
         g.text(font,
                 Component.translatable("container.inventory"),

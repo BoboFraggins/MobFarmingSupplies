@@ -2,17 +2,19 @@ package net.bobofraggins.mobfarmingsupplies.neoforge.cloneomatic;
 
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.bobofraggins.mobfarmingsupplies.cloneomatic.CloneOMaticBlockEntityRenderer;
 import net.bobofraggins.mobfarmingsupplies.cloneomatic.CloneOMaticScreen;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.bobofraggins.mobfarmingsupplies.neoforge.client.ClientRegistrations;
 
 public final class CloneOMaticClientEvents {
 
     private CloneOMaticClientEvents() {}
 
     @SubscribeEvent
-    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void onRegisterRenderers(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.renderers(registerEvent);
+        if (event == null) return;
         event.registerBlockEntityRenderer(
                 Registration.CLONE_O_MATIC_BE_TYPE.get(),
                 CloneOMaticBlockEntityRenderer::new);
@@ -23,7 +25,9 @@ public final class CloneOMaticClientEvents {
     // architectury's own RegisterMenuScreensEvent has already run by then. Register
     // directly here, same as AbsorptionHopper/Tank.
     @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+    public static void onRegisterMenuScreens(RegisterEvent registerEvent) {
+        var event = ClientRegistrations.menuScreens(registerEvent);
+        if (event == null) return;
         event.register(Registration.CLONE_O_MATIC_MENU.get(), CloneOMaticScreen::new);
     }
 }

@@ -86,7 +86,7 @@ public class AbsorptionHopperMenu extends AbstractContainerMenu {
                 int col = i % 9;
                 int row = i / 9;
                 addSlot(new Slot(new net.minecraft.world.SimpleContainer(1), 0,
-                        SLOT_LEFT + col * 18, SLOTS_TOP + row * 18));
+                        SLOT_LEFT + col * 18, SLOTS_TOP + row * 18, Slot.Section.CONTAINER));
             }
         }
         addPlayerSlots(playerInv);
@@ -96,7 +96,7 @@ public class AbsorptionHopperMenu extends AbstractContainerMenu {
         for (int i = 0; i < 27; i++) {
             int col = i % 9;
             int row = i / 9;
-            addSlot(new Slot(be.getInventory(), i, SLOT_LEFT + col * 18, SLOTS_TOP + row * 18));
+            addSlot(new Slot(be.getInventory(), i, SLOT_LEFT + col * 18, SLOTS_TOP + row * 18, Slot.Section.CONTAINER));
         }
     }
 
@@ -104,12 +104,12 @@ public class AbsorptionHopperMenu extends AbstractContainerMenu {
         // Main inventory (rows 0–2, slots 9–35)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInv, col + row * 9 + 9, PLAYER_SLOT_LEFT + col * 18, INV_TOP + row * 18));
+                addSlot(new Slot(playerInv, col + row * 9 + 9, PLAYER_SLOT_LEFT + col * 18, INV_TOP + row * 18, Slot.Section.INVENTORY));
             }
         }
         // Hotbar (slots 0–8)
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInv, col, PLAYER_SLOT_LEFT + col * 18, HOTBAR_TOP));
+            addSlot(new Slot(playerInv, col, PLAYER_SLOT_LEFT + col * 18, HOTBAR_TOP, Slot.Section.HOTBAR));
         }
     }
 

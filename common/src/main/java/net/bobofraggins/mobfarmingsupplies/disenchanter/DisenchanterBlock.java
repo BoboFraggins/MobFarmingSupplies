@@ -24,6 +24,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.bobofraggins.mobfarmingsupplies.shared.menu.ExtendedMenus;
 
 /**
  * The XP Powered Disenchanter: an enchanting table, its diamonds turned to XP Juice, that pulls
@@ -102,7 +103,7 @@ public class DisenchanterBlock extends BaseEntityBlock {
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DisenchanterBlockEntity be
                 && player instanceof ServerPlayer sp) {
-            MenuRegistry.openExtendedMenu(sp, be, buf -> buf.writeBlockPos(pos));
+            ExtendedMenus.openAt(sp, be, pos);
         }
         return InteractionResult.SUCCESS;
     }

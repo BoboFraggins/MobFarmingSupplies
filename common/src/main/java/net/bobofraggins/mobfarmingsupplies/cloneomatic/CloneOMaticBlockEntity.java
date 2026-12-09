@@ -40,6 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.HolderGetter;
 
 /**
  * Block entity for the Clone-O-Matic.
@@ -307,7 +308,7 @@ public class CloneOMaticBlockEntity extends BlockEntity implements MenuProvider 
     // ── Client sync ───────────────────────────────────────────────────────────────
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

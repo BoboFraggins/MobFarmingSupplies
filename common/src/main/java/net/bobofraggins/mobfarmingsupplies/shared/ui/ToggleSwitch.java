@@ -2,9 +2,9 @@ package net.bobofraggins.mobfarmingsupplies.shared.ui;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * A two-state slider switch (64 × 16): a blank switch image with the knob on the left or right,
@@ -35,7 +35,7 @@ public final class ToggleSwitch {
     private ToggleSwitch() {}
 
     public static void draw(GuiGraphicsExtractor g, Font font, int x, int y, boolean knobRight, Component label) {
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, knobRight ? KNOB_RIGHT : KNOB_LEFT, x, y, WIDTH, HEIGHT);
+        g.blitSprite(GuiPipeline.TEXTURED, knobRight ? KNOB_RIGHT : KNOB_LEFT, x, y, WIDTH, HEIGHT);
         int min = knobRight ? KNOB_RIGHT_LABEL_MIN : KNOB_LEFT_LABEL_MIN;
         int max = knobRight ? KNOB_RIGHT_LABEL_MAX : KNOB_LEFT_LABEL_MAX;
         int centreX = x + (min + max + 1) / 2;

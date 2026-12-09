@@ -3,7 +3,6 @@ package net.bobofraggins.mobfarmingsupplies.upgradestation;
 import net.bobofraggins.mobfarmingsupplies.register.MFSTags;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -51,8 +50,8 @@ public class UpgradeStationMenu extends AbstractContainerMenu {
     }
 
     /** Client side: the position comes over the network; the slots are synced in. */
-    public UpgradeStationMenu(int windowId, Inventory inv, FriendlyByteBuf buf) {
-        this(windowId, inv, buf.readBlockPos(), new SimpleContainer(UpgradeStationBlockEntity.SLOTS), null);
+    public UpgradeStationMenu(int windowId, Inventory inv, BlockPos pos) {
+        this(windowId, inv, pos, new SimpleContainer(UpgradeStationBlockEntity.SLOTS), null);
     }
 
     private UpgradeStationMenu(int windowId, Inventory inv, BlockPos pos, Container items,
@@ -62,14 +61,14 @@ public class UpgradeStationMenu extends AbstractContainerMenu {
         this.access = ContainerLevelAccess.create(inv.player.level(), pos);
         this.station = station;
 
-        addSlot(new Slot(items, UpgradeStationBlockEntity.ITEM_SLOT, ITEM_X, ITEM_Y));
-        addSlot(new Slot(items, UpgradeStationBlockEntity.INPUT_SLOT, INPUT_X, ROW_Y) {
+        addSlot(new Slot(items, UpgradeStationBlockEntity.ITEM_SLOT, ITEM_X, ITEM_Y, Slot.Section.INPUT));
+        addSlot(new Slot(items, UpgradeStationBlockEntity.INPUT_SLOT, INPUT_X, ROW_Y, Slot.Section.SECOND_INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return isInput(stack);
             }
         });
-        addSlot(new Slot(items, UpgradeStationBlockEntity.OUTPUT_SLOT, OUTPUT_X, ROW_Y) {
+        addSlot(new Slot(items, UpgradeStationBlockEntity.OUTPUT_SLOT, OUTPUT_X, ROW_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -85,11 +84,11 @@ public class UpgradeStationMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 

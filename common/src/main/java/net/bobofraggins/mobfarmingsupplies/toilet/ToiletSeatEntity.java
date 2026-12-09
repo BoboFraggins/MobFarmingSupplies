@@ -194,11 +194,11 @@ public class ToiletSeatEntity extends Entity {
     private void clampRotation(Entity passenger) {
         float seatYaw = seatYaw();
         float offset = Mth.wrapDegrees(passenger.getYRot() - seatYaw);
-        float clamped = Mth.clamp(offset, -MAX_TURN, MAX_TURN);
+        float clamped = Math.clamp(offset, -MAX_TURN, MAX_TURN);
         passenger.yRotO += clamped - offset;
         passenger.setYRot(passenger.getYRot() + clamped - offset);
         float headOffset = Mth.wrapDegrees(passenger.getYHeadRot() - seatYaw);
-        passenger.setYHeadRot(seatYaw + Mth.clamp(headOffset, -MAX_TURN, MAX_TURN));
+        passenger.setYHeadRot(seatYaw + Math.clamp(headOffset, -MAX_TURN, MAX_TURN));
         if (passenger instanceof LivingEntity living) living.setYBodyRot(seatYaw);
     }
 

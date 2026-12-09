@@ -56,7 +56,7 @@ public class HopperModePane implements IDialogPane {
         if (!SorterFilters.hasAnyFilter(filters)) return false;
         if (x < TOGGLE_X || x >= TOGGLE_X + TOGGLE_W || y < TOGGLE_Y || y >= TOGGLE_Y + TOGGLE_H) return false;
         config.toggleAndMode();
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f, 0.25f));
         return true;
     }
 }

@@ -27,8 +27,8 @@ public final class TankBlockPlatformImpl {
         if (success && level.getBlockEntity(pos) instanceof TankBlockEntity be) {
             FluidStack stored = be.getStoredFluid();
             if (!stored.isEmpty()) {
-                var sound = FluidStackHooksForge.toForge(stored.copyWithAmount(1))
-                        .getFluidType().getSound(filling ? SoundActions.BUCKET_FILL : SoundActions.BUCKET_EMPTY);
+                var sound = filling ? stored.getFluid().getPickupSound().orElse(null)
+                        : stored.getFluid().getExtendedProperties().getSound(SoundActions.BUCKET_EMPTY);
                 if (sound == null) sound = filling ? SoundEvents.BUCKET_FILL : SoundEvents.BUCKET_EMPTY;
                 level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 1.0f);
             }

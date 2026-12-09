@@ -3,6 +3,7 @@ package net.bobofraggins.mobfarmingsupplies.picnicbasket;
 import net.bobofraggins.mobfarmingsupplies.shared.ui.Dialog;
 import net.bobofraggins.mobfarmingsupplies.shared.ui.PlayerInventoryPane;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -58,19 +59,22 @@ public class PicnicBasketScreen extends AbstractContainerScreen<PicnicBasketMenu
     // ── Rendering ────────────────────────────────────────────────────────────────
 
     @Override
-    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
         dialog.render(g, font, title, mouseX, mouseY, partialTick);
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        extractBackground(g, mouseX, mouseY, partialTick);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        extractBackground(g);
+        super.extractRenderState(g);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
         g.text(font,
                 Component.translatable("container.inventory"),
                 PicnicBasketMenu.PLAYER_SLOT_LEFT,
@@ -100,8 +104,9 @@ public class PicnicBasketScreen extends AbstractContainerScreen<PicnicBasketMenu
 
         if (event.button() == 0 && event.hasShiftDown() && menu.getCarried().isEmpty()) {
             Slot slot = slotAt(event.x(), event.y());
-            if (slot != null && slot != lastShiftDragSlot && slot.hasItem()) {
-                slotClicked(slot, slot.index, 0, ContainerInput.QUICK_MOVE);
+            SlotWidget widget = slot == null ? null : widgetFor(slot);
+            if (widget != null && slot != lastShiftDragSlot && slot.hasItem()) {
+                slotClicked(widget, slot.index, 0, ContainerInput.QUICK_MOVE);
                 lastShiftDragSlot = slot;
             }
             return true;
@@ -115,6 +120,15 @@ public class PicnicBasketScreen extends AbstractContainerScreen<PicnicBasketMenu
         lastShiftDragSlot = null;
         if (dialog.mouseReleased(event.x(), event.y(), event.button())) return true;
         return super.mouseReleased(event);
+    }
+
+    /** The screen's widget for a menu slot (26.4 clicks slots through their widgets). */
+    @Nullable
+    private SlotWidget widgetFor(Slot slot) {
+        for (var child : children()) {
+            if (child instanceof SlotWidget widget && widget.slot() == slot) return widget;
+        }
+        return null;
     }
 
     @Nullable

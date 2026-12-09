@@ -398,6 +398,19 @@
         ]
       }
     },
+    "frostbite_head": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mobfarmingsupplies:mob_head",
+            "components": {
+              "mobfarmingsupplies:mob_head_type": "minecraft:frostbite"
+            }
+          }
+        ]
+      }
+    },
     "ghast_head": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1223,6 +1236,9 @@
     ],
     [
       "frog_head"
+    ],
+    [
+      "frostbite_head"
     ],
     [
       "ghast_head"

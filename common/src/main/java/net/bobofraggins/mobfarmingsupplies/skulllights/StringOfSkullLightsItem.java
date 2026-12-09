@@ -165,7 +165,7 @@ public class StringOfSkullLightsItem extends Item {
     }
 
     private static void playSound(Level level, BlockPos pos, float pitch) {
-        level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1f, pitch);
+        level.playSound(null, pos, SoundEvents.CHAIN.placeSound().orElseThrow(), SoundSource.BLOCKS, 1f, pitch);
     }
 
     @Override

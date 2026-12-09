@@ -46,6 +46,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.bobofraggins.mobfarmingsupplies.shared.menu.ExtendedMenus;
 
 /**
  * The XP Powered Anvil: repairs what's put in it with experience from its tank. Right-click with
@@ -196,7 +197,7 @@ public class XpAnvilBlock extends BaseEntityBlock implements Fallable {
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof XpAnvilBlockEntity be
                 && player instanceof ServerPlayer sp) {
-            MenuRegistry.openExtendedMenu(sp, be, buf -> buf.writeBlockPos(pos));
+            ExtendedMenus.openAt(sp, be, pos);
         }
         return InteractionResult.SUCCESS;
     }

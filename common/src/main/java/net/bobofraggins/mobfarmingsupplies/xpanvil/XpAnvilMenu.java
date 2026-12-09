@@ -2,7 +2,6 @@ package net.bobofraggins.mobfarmingsupplies.xpanvil;
 
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -50,8 +49,8 @@ public class XpAnvilMenu extends AbstractContainerMenu {
     }
 
     /** Client side: the position comes over the network; the slots and data are synced in. */
-    public XpAnvilMenu(int windowId, Inventory inv, FriendlyByteBuf buf) {
-        this(windowId, inv, buf.readBlockPos(), new SimpleContainer(2), new SimpleContainerData(3));
+    public XpAnvilMenu(int windowId, Inventory inv, BlockPos pos) {
+        this(windowId, inv, pos, new SimpleContainer(2), new SimpleContainerData(3));
     }
 
     private XpAnvilMenu(int windowId, Inventory inv, BlockPos pos, Container items, ContainerData data) {
@@ -59,7 +58,7 @@ public class XpAnvilMenu extends AbstractContainerMenu {
         this.data = data;
         this.access = ContainerLevelAccess.create(inv.player.level(), pos);
 
-        addSlot(new Slot(items, XpAnvilBlockEntity.INPUT, INPUT_X, ROW_Y) {
+        addSlot(new Slot(items, XpAnvilBlockEntity.INPUT, INPUT_X, ROW_Y, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return isRepairable(stack);
@@ -70,7 +69,7 @@ public class XpAnvilMenu extends AbstractContainerMenu {
                 return 1;
             }
         });
-        addSlot(new Slot(items, XpAnvilBlockEntity.OUTPUT, OUTPUT_X, ROW_Y) {
+        addSlot(new Slot(items, XpAnvilBlockEntity.OUTPUT, OUTPUT_X, ROW_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -78,11 +77,11 @@ public class XpAnvilMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, INV_START_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y));
+            addSlot(new Slot(inv, col, INV_START_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
         }
         addDataSlots(data);
     }

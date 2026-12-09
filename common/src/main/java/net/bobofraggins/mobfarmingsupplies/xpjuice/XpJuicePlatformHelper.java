@@ -6,10 +6,9 @@ import net.minecraft.world.level.material.FlowingFluid;
 /**
  * Platform bridge for XP Juice fluid instantiation.
  *
- * <p>NeoForge: returns {@code XpJuiceFluid.Source} / {@code XpJuiceFluid.Flowing}
- * (which extend NeoForge's {@code BaseFlowingFluid}).
- * Fabric: returns {@code FabricXpJuiceFluid.Source} / {@code FabricXpJuiceFluid.Flowing}
- * (which extend vanilla's {@code FlowingFluid}).
+ * <p>NeoForge: returns an {@code XpJuiceFluid} (which extends NeoForge's {@code BaseFlowingFluid}).
+ * Fabric: returns a {@code FabricXpJuiceFluid} (Architectury's {@code ArchitecturyFlowingFluid}).
+ * Since 26.4 a fluid is one object, flowing being a state of it.
  */
 public final class XpJuicePlatformHelper {
 
@@ -17,11 +16,6 @@ public final class XpJuicePlatformHelper {
 
     @ExpectPlatform
     public static FlowingFluid createSourceFluid() {
-        throw new AssertionError("Missing platform implementation");
-    }
-
-    @ExpectPlatform
-    public static FlowingFluid createFlowingFluid() {
         throw new AssertionError("Missing platform implementation");
     }
 }

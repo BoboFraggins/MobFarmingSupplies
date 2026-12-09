@@ -6,9 +6,9 @@ import net.bobofraggins.mobfarmingsupplies.shared.ui.PlayerInventoryPane;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiPipeline;
 
 /**
  * Dialog pane with the Essence Hopper's upgrade slot and, right of it, its tank: a bar
@@ -48,7 +48,7 @@ final class FluidGaugePane implements IDialogPane {
     public void render(GuiGraphicsExtractor g, Font font, int width, int mouseX, int mouseY, float pt) {
         PlayerInventoryPane.drawSlotBg(g, SLOT_X, 0);
         if (menu.getSlot(EssenceHopperBlockEntity.UPGRADE_SLOT).getItem().isEmpty()) {
-            g.blit(RenderPipelines.GUI_TEXTURED, GHOST, SLOT_X, 0, 0, 0, 16, 16, 16, 16);
+            g.blit(GuiPipeline.TEXTURED, GHOST, SLOT_X, 0, 0, 0, 16, 16, 16, 16);
         }
         g.fill(GAUGE_X - 1, -1, GAUGE_X + GAUGE_W + 1, GAUGE_H + 1, COLOR_BORDER);
         g.fill(GAUGE_X, 0, GAUGE_X + GAUGE_W, GAUGE_H, COLOR_BG);

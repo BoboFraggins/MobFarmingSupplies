@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderGetter;
 
 /**
  * The XP Powered Anvil: whatever's in its input slot is repaired {@value #REPAIR_PER_TICK} points
@@ -160,7 +161,7 @@ public class XpAnvilBlockEntity extends TankBlockEntity {
 
     /** Clients need nothing from it: the window sends the slots and the tank. */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return new CompoundTag();
     }
 }

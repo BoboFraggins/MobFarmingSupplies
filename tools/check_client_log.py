@@ -27,6 +27,7 @@ NOISE = [
     (r'YggdrasilAuthenticationService|com\.mojang\.authlib', 'offline dev account'),
     (r'Reflective setAccessible\(true\) disabled|jdk\.internal\.misc\.Unsafe|io\.netty', 'netty probing the JVM'),
     (r'Forge Version Check', 'version check'),
+    (r'Signaling authentication rejected', 'offline dev account (26.4 signaling service)'),
 ]
 
 
@@ -35,6 +36,9 @@ def main(path):
     problems = []
     for i, line in enumerate(lines):
         if not FLAGS.search(line):
+            continue
+        # A stack frame belongs to the exception above it, which is judged on its own line.
+        if line.lstrip().startswith('at '):
             continue
         if any(re.search(pattern, line) for pattern, _ in NOISE):
             continue
