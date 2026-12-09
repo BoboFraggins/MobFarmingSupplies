@@ -6,10 +6,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import net.bobofraggins.mobfarmingsupplies.absorptionhopper.AbsorptionHopperBlockEntity;
+import net.bobofraggins.mobfarmingsupplies.cloneomatic.CloneOMaticBlockEntity;
 import net.bobofraggins.mobfarmingsupplies.disenchanter.DisenchanterBlockEntity;
+import net.bobofraggins.mobfarmingsupplies.dna.DnaSampleItem;
 import net.bobofraggins.mobfarmingsupplies.essencehopper.Essence;
 import net.bobofraggins.mobfarmingsupplies.fan.FanBlock;
+import net.bobofraggins.mobfarmingsupplies.mobhead.MobHeads;
+import net.bobofraggins.mobfarmingsupplies.mobharvester.HarvesterUpgradeItem;
 import net.bobofraggins.mobfarmingsupplies.mobharvester.MobHarvesterBlock;
+import net.bobofraggins.mobfarmingsupplies.mobharvester.MobHarvesterBlockEntity;
 import net.bobofraggins.mobfarmingsupplies.potion.TieredPotionItem;
 import net.bobofraggins.mobfarmingsupplies.register.MFSRegistryHelper;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
@@ -60,6 +65,9 @@ final class FeatureTests {
         t.add(GameTestKit.test("absorption_hopper", "picks_up_and_pushes", 200, FeatureTests::absorptionHopperItems));
         t.add(GameTestKit.test("absorption_hopper", "collects_xp", 100, FeatureTests::absorptionHopperXp));
         t.add(GameTestKit.test("mob_harvester", "kills_and_drops", 200, FeatureTests::harvester));
+        t.add(GameTestKit.test("mob_harvester", "beheading_drops_heads", 200, FeatureTests::harvesterBeheading));
+        t.add(GameTestKit.test("mob_harvester", "looting_adds_drops", 200, FeatureTests::harvesterLooting));
+        t.add(GameTestKit.test("clone_o_matic", "clones_sampled_mob", 200, FeatureTests::cloneOMatic));
         t.add(GameTestKit.test("fan", "pushes_items", 100, FeatureTests::fan));
         t.add(GameTestKit.test("brewing", "oresight", 600, h -> brew(h, Essence.SIGHT, Items.RAW_GOLD, TieredPotionItem.Kind.ORESIGHT)));
         t.add(GameTestKit.test("brewing", "flight", 600, h -> brew(h, Essence.AIR, Items.ELYTRA, TieredPotionItem.Kind.FLIGHT)));
@@ -71,7 +79,7 @@ final class FeatureTests {
 
     // ── Helpers ─────────────────────────────────────────────────────────────────
 
-    private static Fluid xpJuice() {
+    static Fluid xpJuice() {
         return MFSRegistryHelper.getFluid("xp_juice");
     }
 
@@ -80,7 +88,7 @@ final class FeatureTests {
      * The stand-in player leaves the server when the test ends.
      */
     @SuppressWarnings("unchecked")
-    private static <T extends BlockEntity> void withPlaced(GameTestHelper helper, Item item, Class<T> type,
+    static <T extends BlockEntity> void withPlaced(GameTestHelper helper, Item item, Class<T> type,
                                                           BiConsumer<ServerPlayer, T> then) {
         ServerPlayer player = GameTestKit.player(helper);
         BlockTests.place(helper, player, item);
@@ -98,7 +106,7 @@ final class FeatureTests {
         }
     }
 
-    private static void check(GameTestHelper helper, boolean ok, String problem) {
+    static void check(GameTestHelper helper, boolean ok, String problem) {
         if (!ok) helper.fail(problem);
     }
 
@@ -237,6 +245,103 @@ final class FeatureTests {
             AABB area = new AABB(helper.absolutePos(GameTestKit.CENTRE)).inflate(4);
             boolean beef = !helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(Items.BEEF)).isEmpty();
             check(helper, beef, "the cow dropped no beef");
+        });
+    }
+
+    /**
+     * A powered Mob Harvester at {@link GameTestKit#CENTRE} holding {@code count} of the given
+     * upgrade, and {@code cows} cows (without AI) in its kill zone; null if the test has failed.
+     */
+    private static List<Cow> harvesterWith(GameTestHelper helper, HarvesterUpgradeItem.UpgradeType type, int count, int cows) {
+        helper.setBlock(GameTestKit.CENTRE.west(), Blocks.REDSTONE_BLOCK);
+        ServerPlayer player = GameTestKit.player(helper);
+        BlockState state;
+        try {
+            state = BlockTests.place(helper, player, MFSRegistryHelper.getItem("mob_harvester"));
+        } finally {
+            GameTestKit.remove(helper, player);
+        }
+        if (!(helper.getBlockEntity(GameTestKit.CENTRE, BlockEntity.class) instanceof MobHarvesterBlockEntity be)
+                || !state.getValue(MobHarvesterBlock.POWERED)) {
+            helper.fail("expected a powered Mob Harvester, found " + state);
+            return null;
+        }
+        Item upgrade = MFSRegistryHelper.getItem("harvester_upgrade_" + type.name().toLowerCase());
+        be.getUpgrades().setItem(type.ordinal(), new ItemStack(upgrade, count));
+        List<Cow> spawned = new ArrayList<>();
+        for (int i = 0; i < cows; i++) {
+            Cow cow = helper.spawn(EntityTypes.COW, GameTestKit.CENTRE.east());
+            cow.setNoAi(true);
+            spawned.add(cow);
+        }
+        return spawned;
+    }
+
+    /** The items of the given kinds lying around the harvester, counted. */
+    private static int droppedCount(GameTestHelper helper, java.util.function.Predicate<ItemStack> kind) {
+        AABB area = new AABB(helper.absolutePos(GameTestKit.CENTRE)).inflate(4);
+        return helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> kind.test(e.getItem()))
+                .stream().mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    /**
+     * Full Beheading (5 upgrades: a head from half the kills): of 10 cows, at least one drops a
+     * Cow Mob Head. All 10 missing has a chance of 1 in 1024.
+     */
+    private static void harvesterBeheading(GameTestHelper helper) {
+        List<Cow> cows = harvesterWith(helper, HarvesterUpgradeItem.UpgradeType.BEHEADING, 5, 10);
+        if (cows == null) return;
+        ItemStack cowHead = MobHeads.modHead(EntityTypes.COW);
+        helper.succeedWhen(() -> {
+            check(helper, cows.stream().noneMatch(Cow::isAlive), "a cow is still alive");
+            check(helper, droppedCount(helper, s -> ItemStack.isSameItemSameComponents(s, cowHead)) > 0,
+                    "10 cows killed with full Beheading dropped no Cow Head");
+        });
+    }
+
+    /**
+     * Looting X (10 upgrades): 4 cows drop more beef and leather than they possibly could without
+     * it (at most 3 beef and 2 leather each, so 20). With Looting X they drop about 52; 20 or less
+     * has a chance well under 1 in 1000.
+     */
+    private static void harvesterLooting(GameTestHelper helper) {
+        List<Cow> cows = harvesterWith(helper, HarvesterUpgradeItem.UpgradeType.LOOTING, 10, 4);
+        if (cows == null) return;
+        helper.succeedWhen(() -> {
+            check(helper, cows.stream().noneMatch(Cow::isAlive), "a cow is still alive");
+            int drops = droppedCount(helper, s -> s.is(Items.BEEF) || s.is(Items.LEATHER));
+            check(helper, drops > 20, "4 cows killed with Looting X dropped " + drops
+                    + " beef and leather, no more than they can without Looting (20)");
+        });
+    }
+
+    // ── Clone-O-Matic ───────────────────────────────────────────────────────────
+
+    /**
+     * A Clone-O-Matic holding a cow's DNA Sample clones nothing while unpowered; powered, it makes
+     * cows (and only cows) around itself, and keeps the sample.
+     */
+    private static void cloneOMatic(GameTestHelper helper) {
+        Cow donor = helper.spawn(EntityTypes.COW, GameTestKit.CENTRE.east(3));
+        ItemStack sample = DnaSampleItem.createSample(donor);
+        donor.discard();
+        withPlaced(helper, MFSRegistryHelper.getItem("clone_o_matic"), CloneOMaticBlockEntity.class, (player, be) ->
+                be.getDnaSlots().setItem(0, sample.copy()));
+        AABB area = new AABB(helper.absolutePos(GameTestKit.CENTRE)).inflate(CloneOMaticBlockEntity.SPAWN_RADIUS_XZ + 2);
+        java.util.function.Supplier<List<net.minecraft.world.entity.Mob>> mobs = () ->
+                helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, area, net.minecraft.world.entity.Entity::isAlive);
+        helper.runAfterDelay(40, () -> {
+            check(helper, mobs.get().isEmpty(), "the unpowered Clone-O-Matic made " + mobs.get());
+            helper.setBlock(GameTestKit.CENTRE.west(), Blocks.REDSTONE_BLOCK);
+            helper.succeedWhen(() -> {
+                List<net.minecraft.world.entity.Mob> made = mobs.get();
+                check(helper, !made.isEmpty(), "the powered Clone-O-Matic made no cow");
+                check(helper, made.stream().allMatch(m -> m.getType() == EntityTypes.COW),
+                        "the Clone-O-Matic made something other than cows: " + made);
+                CloneOMaticBlockEntity be = (CloneOMaticBlockEntity) helper.getBlockEntity(GameTestKit.CENTRE, BlockEntity.class);
+                check(helper, ItemStack.isSameItemSameComponents(be.getDnaSlots().getItem(0), sample),
+                        "the DNA Sample was used up: " + be.getDnaSlots().getItem(0));
+            });
         });
     }
 

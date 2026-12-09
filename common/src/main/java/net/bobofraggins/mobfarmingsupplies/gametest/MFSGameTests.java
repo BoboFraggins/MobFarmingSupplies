@@ -21,6 +21,7 @@ public final class MFSGameTests {
         tests.addAll(MenuTests.all());
         tests.addAll(RecipeTests.all());
         tests.addAll(FeatureTests.all());
+        tests.addAll(MachineTests.all());
         return tests;
     }
 }

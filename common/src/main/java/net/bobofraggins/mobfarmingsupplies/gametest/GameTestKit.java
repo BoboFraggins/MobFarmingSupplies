@@ -74,6 +74,9 @@ public final class GameTestKit {
         player.setGameMode(GameType.SURVIVAL);
         Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(CENTRE.north(2)));
         player.snapTo(at.x, at.y, at.z, 0f, 30f);
+        // Placed blocks face by where the head looks, which snapTo leaves wherever the constructor put it.
+        player.setYHeadRot(0f);
+        player.setYBodyRot(0f);
         return player;
     }
 
