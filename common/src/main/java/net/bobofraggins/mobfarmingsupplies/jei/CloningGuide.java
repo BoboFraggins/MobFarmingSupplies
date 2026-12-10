@@ -2,7 +2,6 @@ package net.bobofraggins.mobfarmingsupplies.jei;
 
 import dev.architectury.registry.registries.RegistrySupplier;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -52,11 +51,7 @@ public final class CloningGuide extends DialogGuideCategory {
                 Registration.DNA_SAMPLE_PASSIVE_RARE.get(), Registration.DNA_SAMPLE_RARE.get(),
                 Registration.DNA_SAMPLE_AQUATIC.get(), Registration.DNA_SAMPLE_NETHER.get(),
                 Registration.DNA_SAMPLE_BABY.get(), Registration.DNA_SAMPLE_WRONG.get()));
-        for (RegistrySupplier<DnaSamplePackItem> booster : Arrays.asList( // null when the mod isn't installed
-                ModCompatRegistration.DNA_BOOSTER_AQUACULTURE, ModCompatRegistration.DNA_BOOSTER_AETHER_PASSIVE,
-                ModCompatRegistration.DNA_BOOSTER_AETHER_HOSTILE, ModCompatRegistration.DNA_BOOSTER_EVILCRAFT)) {
-            if (booster != null) packs.add(booster.get());
-        }
+        for (RegistrySupplier<DnaSamplePackItem> booster : ModCompatRegistration.allPacks()) packs.add(booster.get());
         for (DnaSamplePackItem pack : packs) {
             if (pack.exampleMob() != null) dna.add(new ItemStack(pack));
         }

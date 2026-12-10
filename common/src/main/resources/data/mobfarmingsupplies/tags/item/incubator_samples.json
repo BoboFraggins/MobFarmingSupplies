@@ -26,6 +26,58 @@
       "id": "mobfarmingsupplies:dna_booster_pack_evilcraft",
       "required": false
     },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_mutant_monsters",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_antarchy",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_nether_expansion",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_ice_and_fire_passive",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_ice_and_fire_hostile",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_mobs_passive",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_mobs_hostile",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_caves_magnetic",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_caves_primordial",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_caves_toxic",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_caves_abyssal",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_caves_forlorn",
+      "required": false
+    },
+    {
+      "id": "mobfarmingsupplies:dna_booster_pack_alexs_caves_candy",
+      "required": false
+    },
     "minecraft:dragon_head"
   ]
 }

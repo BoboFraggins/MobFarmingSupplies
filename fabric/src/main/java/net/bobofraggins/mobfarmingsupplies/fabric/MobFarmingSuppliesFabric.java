@@ -22,7 +22,6 @@ import net.bobofraggins.mobfarmingsupplies.loot.FabricLootModifiers;
 import net.bobofraggins.mobfarmingsupplies.omnihopper.HopperNode;
 import net.bobofraggins.mobfarmingsupplies.omnihopper.HopperSide;
 import net.bobofraggins.mobfarmingsupplies.omnihopper.fabric.OmniHopperInsertStorage;
-import net.bobofraggins.mobfarmingsupplies.register.ModCompatRegistration;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.bobofraggins.mobfarmingsupplies.tank.FabricTankFluidStorage;
 import net.bobofraggins.mobfarmingsupplies.tank.FabricTankItemFluidStorage;
@@ -45,7 +44,6 @@ public class MobFarmingSuppliesFabric implements ModInitializer {
     public void onInitialize() {
         // TODO Phase 4: server-side events will be registered here (EnderInhibitor ender teleport mixin)
         ServerLifecycleEvents.SERVER_STARTING.register(server -> MFSConfigImpl.load());
-        ModCompatRegistration.register();
         Registration.register();
         CustomIngredientSerializer.register(FabricFluidContainerIngredient.SERIALIZER);
         // Fabric only sends vanilla recipe types to clients; without this, JEI (which reads the
