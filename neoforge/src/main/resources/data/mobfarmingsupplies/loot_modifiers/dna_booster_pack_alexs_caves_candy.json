@@ -1,0 +1,16 @@
+{
+  "type": "mobfarmingsupplies:dna_sample_pack_chest",
+  "item": "mobfarmingsupplies:dna_booster_pack_alexs_caves_candy",
+  "chance_tier": "rare",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "alexscaves:chests/gingerbread_town" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "alexscaves:chests/licowitch_tower" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "alexscaves:chests/licowitch_tower_secret" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "alexscaves:chests/underground_cabin_candy_cavity" }
+      ]
+    }
+  ]
+}

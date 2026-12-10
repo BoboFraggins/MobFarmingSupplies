@@ -32,6 +32,15 @@ dependencies {
     // Trinkets' API types extend Cardinal Components ones.
     modCompileOnly "org.ladysnake.cardinal-components-api:cardinal-components-base:6.1.2"
 
+    // Mutant Monsters in dev runs, only with -PwithMutantMonstersFabric (to try the booster pack and
+    // the Ender Inhibitor mixins against it). Not a compile dependency: the mixins target it by name.
+    // Separate from NeoForge's -PwithMutantMonsters because these jars need a newer Loom to remap.
+    if (project.hasProperty('withMutantMonstersFabric')) {
+        modLocalRuntime "maven.modrinth:mutant-monsters:2Sdb5JWj"
+        modLocalRuntime "maven.modrinth:puzzles-lib:IV6k1yRp"
+        modLocalRuntime "maven.modrinth:forge-config-api-port:N5qzq0XV"
+    }
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowCommon(project(path: ':common', configuration: 'transformProductionFabric')) { transitive false }
 }

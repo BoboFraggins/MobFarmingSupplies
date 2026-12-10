@@ -40,7 +40,10 @@ import org.joml.Vector3f;
  *
  * <p>A few mobs need more than their base texture to look like themselves; {@link #build} adds
  * those layers by hand (Enderman eyes, Sheep wool, the Drowned's outer skin, the Slime's jelly,
- * the Mooshroom's mushroom), the way the mob's own render layers draw them. Mobs that are all head
+ * the Mooshroom's mushroom; from Mutant Monsters, the Mutant Enderman's eyes and the Mutant Snow
+ * Golem's jack o'lantern), the way the mob's own render layers draw them. Other mods' mobs work the
+ * same way when their models are vanilla-style, with a {@code <mob id>#main} layer and a
+ * {@code head} part. Mobs that are all head
  * (slimes, ghasts) are drawn whole, less a ghast's dangling tentacles. A strider's is its body, and
  * a fish's or bug's is the front third of it ({@link #cutBehind}).
  */
@@ -54,6 +57,33 @@ public final class MobHeadModels {
     private static final ResourceLocation SLIME = ResourceLocation.withDefaultNamespace("textures/entity/slime/slime.png");
     private static final ResourceLocation DROWNED_OUTER = ResourceLocation.withDefaultNamespace("textures/entity/zombie/drowned_outer_layer.png");
     private static final ResourceLocation KOB_PATTERN = ResourceLocation.withDefaultNamespace("textures/entity/fish/tropical_a_pattern_1.png");
+
+    // Mutant Monsters (its 26.x versions renamed the Mutant Enderman's eyes).
+    private static final ResourceLocation[] MUTANT_ENDERMAN_EYES = {
+            ResourceLocation.fromNamespaceAndPath("mutantmonsters", "textures/entity/mutant_enderman/eyes.png"),
+            ResourceLocation.fromNamespaceAndPath("mutantmonsters", "textures/entity/mutant_enderman/mutant_enderman_eyes.png")};
+    private static final ResourceLocation MUTANT_SNOW_GOLEM_PUMPKIN =
+            ResourceLocation.fromNamespaceAndPath("mutantmonsters", "textures/entity/mutant_snow_golem/jack_o_lantern.png");
+    private static final ResourceLocation MUTANT_SNOW_GOLEM_GLOW =
+            ResourceLocation.fromNamespaceAndPath("mutantmonsters", "textures/entity/mutant_snow_golem/glow.png");
+    private static final ModelLayerLocation MUTANT_SNOW_GOLEM_HEAD = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath("mutantmonsters", "mutant_snow_golem_head"), "main");
+
+    /** Other mods' mobs whose head is a different part of their model than {@code head}. */
+    private static final Map<String, String> MODDED_HEAD_PARTS = Map.of(
+            "netherexp:banshee", "body",      // a floating skull
+            "netherexp:wisp", "body",
+            "netherexp:ecto_slab", "body0"); // one slab of the stack it's built from
+
+    /**
+     * Other mods' mobs that glow: textures drawn full-bright over the head as their renderers'
+     * glow layers draw them (the first of each list that exists).
+     */
+    private static final Map<String, List<ResourceLocation>> MODDED_GLOWS = Map.of(
+            "netherexp:carcass", List.of(ResourceLocation.fromNamespaceAndPath("netherexp", "textures/entity/carcass/carcass_glow.png")),
+            "netherexp:ecto_slab", List.of(ResourceLocation.fromNamespaceAndPath("netherexp", "textures/entity/ecto_slab/active_glow.png")),
+            "netherexp:stampede", List.of(ResourceLocation.fromNamespaceAndPath("netherexp", "textures/entity/stampede/stampede_glow.png")),
+            "netherexp:vessel", List.of(ResourceLocation.fromNamespaceAndPath("netherexp", "textures/entity/vessel_glow.png")));
 
     private static final int FULL_BRIGHT = 0xF000F0;
 
@@ -163,7 +193,7 @@ public final class MobHeadModels {
         layers.add(new Layer(part, renderer.getModel().renderType(texture), -1));
         BlockState mushroom = null;
         ModelPart sizedBy = part;
-        switch (id.getPath()) {
+        switch (id.getNamespace().equals("minecraft") ? id.getPath() : id.toString()) {
             case "enderman" -> layers.add(new Layer(part, RenderType.eyes(ENDERMAN_EYES), -1));
             case "sheep" -> {
                 ModelPart wool = bakeHead(ModelLayers.SHEEP_FUR, "head");
@@ -189,7 +219,27 @@ public final class MobHeadModels {
                 if (pattern != null) layers.add(new Layer(pattern, RenderType.entityCutout(KOB_PATTERN),
                         DyeColor.WHITE.getTextureDiffuseColor()));
             }
-            default -> {}
+            // Its face is on top of its head: the neck it hangs from tips it about 90° forward.
+            case "mutantmonsters:mutant_creeper" -> part.xRot = (float) (Math.PI / 2);
+            case "mutantmonsters:mutant_enderman" -> {
+                ResourceLocation eyes = firstExisting(MUTANT_ENDERMAN_EYES);
+                if (eyes != null) layers.add(new Layer(part, RenderType.eyes(eyes), -1));
+            }
+            case "mutantmonsters:mutant_snow_golem" -> {
+                // Its jack o'lantern is a second model drawn over the head (JackOLanternLayer), whose
+                // face glows on top of that.
+                ModelPart pumpkin = bakeHead(MUTANT_SNOW_GOLEM_HEAD, "head");
+                if (pumpkin != null) {
+                    layers.add(new Layer(pumpkin, RenderType.entityCutoutNoCull(MUTANT_SNOW_GOLEM_PUMPKIN), -1));
+                    sizedBy = pumpkin;
+                }
+                layers.add(new Layer(part, RenderType.eyes(MUTANT_SNOW_GOLEM_GLOW), -1));
+            }
+            default -> {
+                List<ResourceLocation> glows = MODDED_GLOWS.get(id.toString());
+                ResourceLocation glow = glows == null ? null : firstExisting(glows.toArray(ResourceLocation[]::new));
+                if (glow != null) layers.add(new Layer(part, RenderType.eyes(glow), -1));
+            }
         }
 
         // Size the head by its own solid cubes, not its children or flat planes: guardian spikes,
@@ -209,11 +259,12 @@ public final class MobHeadModels {
         if (!(size > 0)) return null;
         return new Head(List.copyOf(layers), mushroom, HEAD_SIZE / size,
                 (min[0] + max[0]) / 2, max[1], (min[2] + max[2]) / 2, // y points down: max y is the base
-                id.getPath().equals("glow_squid"));
+                id.equals(ResourceLocation.withDefaultNamespace("glow_squid")));
     }
 
     /** The model layer a mob's head comes from: its own, except where it borrows another mob's. */
     private static ModelLayerLocation layerFor(ResourceLocation id) {
+        if (!id.getNamespace().equals("minecraft")) return new ModelLayerLocation(id, "main");
         return switch (id.getPath()) {
             case "pufferfish" -> ModelLayers.PUFFERFISH_BIG; // puffed up: its small form is barely there
             case "tropical_fish" -> ModelLayers.TROPICAL_FISH_SMALL;
@@ -227,6 +278,7 @@ public final class MobHeadModels {
      */
     @Nullable
     private static String headPartFor(ResourceLocation id) {
+        if (!id.getNamespace().equals("minecraft")) return MODDED_HEAD_PARTS.getOrDefault(id.toString(), "head");
         return switch (id.getPath()) {
             case "ghast", "squid", "glow_squid", "strider" -> "body";
             case "slime", "magma_cube", "bee", "cod", "endermite", "pufferfish", "salmon", "silverfish",
@@ -241,6 +293,7 @@ public final class MobHeadModels {
      */
     @Nullable
     private static Float cutFor(ResourceLocation id) {
+        if (!id.getNamespace().equals("minecraft")) return null;
         return switch (id.getPath()) {
             case "cod", "tadpole" -> 0f;
             case "bee" -> -2f;
@@ -344,13 +397,27 @@ public final class MobHeadModels {
         @Override public VertexConsumer setNormal(float x, float y, float z) { return this; }
     }
 
+    /** The first of {@code textures} the loaded resource packs have, or null. */
+    @Nullable
+    private static ResourceLocation firstExisting(ResourceLocation... textures) {
+        for (ResourceLocation texture : textures) {
+            if (Minecraft.getInstance().getResourceManager().getResource(texture).isPresent()) return texture;
+        }
+        return null;
+    }
+
     /**
      * A fresh copy of {@code partName} (null = the whole model) baked from {@code layer}, or null
      * if the layer has no such part. Ghast and squid tentacles are hidden: a head shouldn't dangle.
      */
     @Nullable
     private static ModelPart bakeHead(ModelLayerLocation layer, @Nullable String partName) {
-        ModelPart root = Minecraft.getInstance().getEntityModels().bakeLayer(layer);
+        ModelPart root;
+        try {
+            root = Minecraft.getInstance().getEntityModels().bakeLayer(layer);
+        } catch (IllegalArgumentException e) {
+            return null; // no such layer: another mod's mob drawn some other way, or a renamed layer
+        }
         for (int i = 0; ; i++) {
             ModelPart tentacle = find(root, "tentacle" + i);
             if (tentacle == null) break;

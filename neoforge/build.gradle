@@ -60,6 +60,29 @@ dependencies {
     // Mekanism soft dependency (chemicals through the Omnidirectional Hopper).
     modCompileOnly "mekanism:Mekanism:1.21.1-10.7.19.85:api"
 
+    // Mutant Monsters in dev runs, only with -PwithMutantMonsters (to try the booster pack and the
+    // Ender Inhibitor mixins against it). Not a compile dependency: the mixins target it by name.
+    if (project.hasProperty('withMutantMonsters')) {
+        modLocalRuntime "maven.modrinth:mutant-monsters:dauEcrnZ"
+        modLocalRuntime "maven.modrinth:puzzles-lib:kmN5PWk9"
+    }
+    // Every mod jar in a folder, in dev runs: -PdevMods=/path/to/folder. For trying the integrations
+    // with mods that aren't on Modrinth's maven (CurseForge-only ones such as Ice and Fire CE).
+    if (project.hasProperty('devMods')) {
+        // NeoForge mods already use Mojang names, so they skip Loom's mod processing (which some
+        // mods' access transformers trip up).
+        localRuntime fileTree(dir: project.property('devMods'), include: '*.jar')
+    }
+    // Antarchy (and what it needs) in dev runs, only with -PwithAntarchy, to try its booster pack.
+    if (project.hasProperty('withAntarchy')) {
+        modLocalRuntime "maven.modrinth:antarchy:adGTUa6f"
+        modLocalRuntime "maven.modrinth:anthology:QByMQmdb"
+        modLocalRuntime "maven.modrinth:antos:knx8VGkt"
+        modLocalRuntime "maven.modrinth:integrated-api:wXucvJM3"
+        modLocalRuntime "maven.modrinth:geckolib:k7D9pAsm"
+        modLocalRuntime "maven.modrinth:sizeable-foliage:oBkwqzxe"
+    }
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowCommon(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive false }
 }

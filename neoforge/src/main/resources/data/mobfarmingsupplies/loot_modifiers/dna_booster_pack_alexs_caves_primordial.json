@@ -1,0 +1,14 @@
+{
+  "type": "mobfarmingsupplies:dna_sample_pack_chest",
+  "item": "mobfarmingsupplies:dna_booster_pack_alexs_caves_primordial",
+  "chance_tier": "rare",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "alexscaves:chests/caveman_house" },
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "alexscaves:chests/underground_cabin_primordial_caves" }
+      ]
+    }
+  ]
+}
