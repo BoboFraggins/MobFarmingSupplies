@@ -32,7 +32,6 @@ import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.bobofraggins.mobfarmingsupplies.register.ModCompatRegistration;
 import net.bobofraggins.mobfarmingsupplies.register.Registration;
 import net.bobofraggins.mobfarmingsupplies.neoforge.toilet.ToiletFluidHandler;
 import net.bobofraggins.mobfarmingsupplies.neoforge.toilet.ToiletItemHandler;
@@ -94,7 +93,6 @@ public final class NeoForgeOnlyRegistration {
      * capabilities), then calls {@link Registration#register()} to submit everything.
      */
     public static void register(IEventBus modEventBus) {
-        ModCompatRegistration.register();
 
         FluidContainerIngredient.typeHolder = FLUID_INGREDIENT_TYPE;
 

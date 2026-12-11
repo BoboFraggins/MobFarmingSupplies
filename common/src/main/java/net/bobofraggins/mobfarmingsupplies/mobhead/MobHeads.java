@@ -14,11 +14,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Which mobs have a head, and the head item for each: vanilla's own head items where vanilla has
- * one, a player's own head for players, and this mod's Mob Head (drawn from the mob's own model;
- * see {@code MobHeadModels}) for {@link #MOD_HEADS}.
+ * one, a player's own head for players, another mod's own head item where it has one for its mob,
+ * and this mod's Mob Head (drawn from the mob's own model; see {@code MobHeadModels}) for
+ * {@link #modHeads()}.
  */
 public final class MobHeads {
 
@@ -50,12 +52,56 @@ public final class MobHeads {
             "vindicator", "wandering_trader", "warden",
             "witch", "wolf", "zoglin", "zombie_horse", "zombie_nautilus", "zombie_villager", "zombified_piglin");
 
-    /** The entity types in {@link #MOD_HEAD_IDS} that exist in this version, in that order. */
-    public static final List<EntityType<?>> MOD_HEADS = MOD_HEAD_IDS.stream()
-            .map(id -> BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.withDefaultNamespace(id)))
-            .flatMap(Optional::stream)
-            .<EntityType<?>>map(t -> t)
-            .toList();
+    /**
+     * Mobs from other mods given a Mob Head the same way, as full ids: those whose models have a
+     * {@code head} part. Skipped when their mod isn't installed. Listed after the vanilla ones.
+     */
+    private static final List<String> MODDED_HEAD_IDS = List.of(
+            "ecologics:coconut_crab", "ecologics:penguin", "ecologics:squirrel",
+            "mutantmonsters:creeper_minion", "mutantmonsters:mutant_creeper", "mutantmonsters:mutant_enderman",
+            "mutantmonsters:mutant_snow_golem", "mutantmonsters:mutant_zombie", "mutantmonsters:spider_pig",
+            "netherexp:apparition", "netherexp:banshee", "netherexp:carcass", "netherexp:ecto_slab",
+            "netherexp:stampede", "netherexp:vessel", "netherexp:wisp");
+
+    /** Mobs from other mods whose own mod has a head item for them: they drop that one instead. */
+    private static final Map<String, String> MODDED_OWN_HEADS = Map.ofEntries(
+            Map.entry("iceandfire:amphithere", "iceandfire:amphithere_skull"),
+            Map.entry("iceandfire:cockatrice", "iceandfire:cockatrice_skull"),
+            Map.entry("iceandfire:cyclops", "iceandfire:cyclops_skull"),
+            Map.entry("iceandfire:gorgon", "iceandfire:gorgon_head"),
+            Map.entry("iceandfire:hippogryph", "iceandfire:hippogryph_skull"),
+            Map.entry("iceandfire:hydra", "iceandfire:hydra_skull"),
+            Map.entry("iceandfire:sea_serpent", "iceandfire:seaserpent_skull"),
+            Map.entry("iceandfire:stymphalian_bird", "iceandfire:stymphalian_skull"),
+            Map.entry("iceandfire:troll", "iceandfire:troll_skull"),
+            Map.entry("mutantmonsters:mutant_skeleton", "mutantmonsters:mutant_skeleton_skull"));
+
+    @Nullable private static List<EntityType<?>> modHeads;
+
+    /**
+     * The entity types in {@link #MOD_HEAD_IDS} and {@link #MODDED_HEAD_IDS} that exist, in that
+     * order. Worked out on first use rather than when the class loads, which could be before other
+     * mods' mobs are registered.
+     */
+    public static List<EntityType<?>> modHeads() {
+        if (modHeads == null) {
+            modHeads = java.util.stream.Stream.concat(
+                            MOD_HEAD_IDS.stream().map(Identifier::withDefaultNamespace),
+                            MODDED_HEAD_IDS.stream().map(Identifier::parse))
+                    .map(BuiltInRegistries.ENTITY_TYPE::getOptional)
+                    .flatMap(Optional::stream)
+                    .<EntityType<?>>map(t -> t)
+                    .toList();
+        }
+        return modHeads;
+    }
+
+    /** The head items other mods have for their own mobs (see {@link #MODDED_OWN_HEADS}) that exist. */
+    private static Optional<Item> ownHead(EntityType<?> type) {
+        String head = MODDED_OWN_HEADS.get(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+        return head == null ? Optional.empty()
+                : BuiltInRegistries.ITEM.getOptional(Identifier.parse(head)).filter(item -> item != Items.AIR);
+    }
 
     private MobHeads() {}
 
@@ -76,17 +122,26 @@ public final class MobHeads {
         if (entity.isBaby()) return ItemStack.EMPTY;
         Item vanilla = VANILLA_HEADS.get(entity.getType());
         if (vanilla != null) return new ItemStack(vanilla);
-        return MOD_HEADS.contains(entity.getType()) ? modHead(entity.getType()) : ItemStack.EMPTY;
+        Optional<Item> own = ownHead(entity.getType());
+        if (own.isPresent()) return new ItemStack(own.get());
+        return modHeads().contains(entity.getType()) ? modHead(entity.getType()) : ItemStack.EMPTY;
     }
 
-    /** Every head Beheading can drop: the vanilla mob heads, a player head and every Mob Head. */
+    /**
+     * Every head Beheading can drop: the vanilla mob heads, a player head, every Mob Head and the
+     * other mods' own heads it drops.
+     */
     public static List<ItemStack> allHeads() {
         List<ItemStack> heads = new java.util.ArrayList<>();
         for (Item item : List.of(Items.ZOMBIE_HEAD, Items.SKELETON_SKULL, Items.WITHER_SKELETON_SKULL,
                 Items.CREEPER_HEAD, Items.PIGLIN_HEAD, Items.DRAGON_HEAD, Items.PLAYER_HEAD)) {
             heads.add(new ItemStack(item));
         }
-        for (EntityType<?> type : MOD_HEADS) heads.add(modHead(type));
+        for (EntityType<?> type : modHeads()) heads.add(modHead(type));
+        for (String head : MODDED_OWN_HEADS.values().stream().sorted().toList()) {
+            BuiltInRegistries.ITEM.getOptional(Identifier.parse(head))
+                    .filter(item -> item != Items.AIR).ifPresent(item -> heads.add(new ItemStack(item)));
+        }
         return heads;
     }
 }

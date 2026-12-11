@@ -2,6 +2,7 @@ package net.bobofraggins.mobfarmingsupplies.loot;
 
 import dev.architectury.platform.Platform;
 import net.bobofraggins.mobfarmingsupplies.MFSConfig;
+import net.bobofraggins.mobfarmingsupplies.register.ModCompatRegistration;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -48,6 +49,10 @@ public final class FabricLootModifiers {
                     addItem(tableBuilder, "mobfarmingsupplies:dna_booster_pack_aquaculture", rareChance);
                 if (Platform.isModLoaded("evilcraft"))
                     addItem(tableBuilder, "mobfarmingsupplies:dna_booster_pack_evilcraft", commonChance);
+                if (Platform.isModLoaded("mutantmonsters"))
+                    addItem(tableBuilder, "mobfarmingsupplies:dna_booster_pack_mutant_monsters", rareChance);
+                if (Platform.isModLoaded("antarchy"))
+                    addItem(tableBuilder, "mobfarmingsupplies:dna_booster_pack_antarchy", rareChance);
             }
 
             if (ChestLootTables.NETHER_END_CHESTS.contains(tableId)) {
@@ -57,6 +62,12 @@ public final class FabricLootModifiers {
                 addItem(tableBuilder, "mobfarmingsupplies:dna_sample_wrong", rareChance);
                 if (Platform.isModLoaded("evilcraft"))
                     addItem(tableBuilder, "mobfarmingsupplies:dna_booster_pack_evilcraft", rareChance);
+            }
+
+            // Table-driven booster packs (their mods are loaded, or they aren't registered).
+            for (var pack : ModCompatRegistration.REGISTERED.keySet()) {
+                if (pack.chests().contains(tableId))
+                    addItem(tableBuilder, "mobfarmingsupplies:dna_booster_pack_" + pack.name(), rareChance);
             }
 
             if (ChestLootTables.OVERWORLD_CHESTS.contains(tableId) || ChestLootTables.NETHER_END_CHESTS.contains(tableId)) {

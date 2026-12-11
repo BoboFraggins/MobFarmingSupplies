@@ -73,7 +73,8 @@ public final class MFSTags {
          *
          * <p>Defaults: {@code minecraft:wither}, {@code minecraft:ender_dragon}, {@code minecraft:armor_stand}.
          * Also includes Mob Grinding Utils' {@code mob_grinding_utils:no_swab}, which this mod
-         * ships too (with MGU's defaults), so packs written for MGU keep working as intended.
+         * ships too (with MGU's defaults), so packs written for MGU keep working as intended, and the
+         * conventional {@code c:bosses} tag, so other mods' and packs' bosses can't be sampled either.
          * Extend either tag via data pack with {@code "replace": false}.
          */
         public static final TagKey<EntityType<?>> NO_DNA_SAMPLING = TagKey.create(
