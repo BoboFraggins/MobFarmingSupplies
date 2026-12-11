@@ -1,0 +1,18 @@
+{
+  "type": "mobfarmingsupplies:dna_sample_pack_chest",
+  "item": "mobfarmingsupplies:dna_booster_pack_alexs_caves_magnetic",
+  "chance_tier": "rare",
+  "condition": {
+    "type": "minecraft:any_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "alexscaves:chests/magnetic_ruins"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "alexscaves:chests/underground_cabin_magnetic_caves"
+      }
+    ]
+  }
+}

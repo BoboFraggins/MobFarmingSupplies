@@ -64,6 +64,72 @@
         "type": "modonomicon:mod_loaded",
         "mod_id": "aether_ii"
       }
+    },
+    {
+      "id": "p6",
+      "sort_number": 6,
+      "type": "modonomicon:text",
+      "title": "book.mobfarmingsupplies.guide.cloning.dna_packs.p6.title",
+      "text": "book.mobfarmingsupplies.guide.cloning.dna_packs.p6.text",
+      "condition": {
+        "type": "modonomicon:mod_loaded",
+        "mod_id": "mutantmonsters"
+      }
+    },
+    {
+      "id": "p7",
+      "sort_number": 7,
+      "type": "modonomicon:text",
+      "title": "book.mobfarmingsupplies.guide.cloning.dna_packs.p7.title",
+      "text": "book.mobfarmingsupplies.guide.cloning.dna_packs.p7.text",
+      "condition": {
+        "type": "modonomicon:mod_loaded",
+        "mod_id": "antarchy"
+      }
+    },
+    {
+      "id": "p8",
+      "sort_number": 8,
+      "type": "modonomicon:text",
+      "title": "book.mobfarmingsupplies.guide.cloning.dna_packs.p8.title",
+      "text": "book.mobfarmingsupplies.guide.cloning.dna_packs.p8.text",
+      "condition": {
+        "type": "modonomicon:mod_loaded",
+        "mod_id": "netherexp"
+      }
+    },
+    {
+      "id": "p9",
+      "sort_number": 9,
+      "type": "modonomicon:text",
+      "title": "book.mobfarmingsupplies.guide.cloning.dna_packs.p9.title",
+      "text": "book.mobfarmingsupplies.guide.cloning.dna_packs.p9.text",
+      "condition": {
+        "type": "modonomicon:mod_loaded",
+        "mod_id": "iceandfire"
+      }
+    },
+    {
+      "id": "p10",
+      "sort_number": 10,
+      "type": "modonomicon:text",
+      "title": "book.mobfarmingsupplies.guide.cloning.dna_packs.p10.title",
+      "text": "book.mobfarmingsupplies.guide.cloning.dna_packs.p10.text",
+      "condition": {
+        "type": "modonomicon:mod_loaded",
+        "mod_id": "alexsmobs"
+      }
+    },
+    {
+      "id": "p11",
+      "sort_number": 11,
+      "type": "modonomicon:text",
+      "title": "book.mobfarmingsupplies.guide.cloning.dna_packs.p11.title",
+      "text": "book.mobfarmingsupplies.guide.cloning.dna_packs.p11.text",
+      "condition": {
+        "type": "modonomicon:mod_loaded",
+        "mod_id": "alexscaves"
+      }
     }
   ]
 }

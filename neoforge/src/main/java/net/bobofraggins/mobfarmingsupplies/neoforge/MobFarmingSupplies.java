@@ -43,7 +43,7 @@ public class MobFarmingSupplies {
 
     public MobFarmingSupplies(IEventBus modEventBus, ModContainer modContainer) {
         NeoForgeOnlyRegistration.register(modEventBus);
-        modContainer.registerConfig(ModConfig.Type.SERVER, MFSServerConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, MFSServerConfig.SPEC);
 
         // EnderTeleport suppression — NeoForge-specific (no Architectury equivalent)
         NeoForge.EVENT_BUS.register(NeoForgeEnderInhibitorEvents.class);

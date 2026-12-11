@@ -1,0 +1,42 @@
+{
+  "type": "mobfarmingsupplies:dna_sample_pack_chest",
+  "item": "mobfarmingsupplies:dna_booster_pack_nether_expansion",
+  "chance_tier": "rare",
+  "condition": {
+    "type": "minecraft:any_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/nether_bridge"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_bridge"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_hoglin_stable"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_other"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_treasure"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "netherexp:chests/chapel"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "netherexp:chests/sanctum_food"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "netherexp:chests/sanctum_supply"
+      }
+    ]
+  }
+}

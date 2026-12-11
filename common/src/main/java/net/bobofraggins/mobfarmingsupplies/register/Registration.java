@@ -1302,6 +1302,9 @@ public final class Registration {
                             .stacksTo(1),
                             MFSConfig::getWrongMobsPackMobs));
 
+    // Third-party booster packs go right after the Wrong Mobs pack in the item registry.
+    static { ModCompatRegistration.register(); }
+
     // ── Picnic Basket ─────────────────────────────────────────────────────────────
 
     public static final RegistrySupplier<PicnicBasketBlock> PICNIC_BASKET =
@@ -1752,6 +1755,7 @@ public final class Registration {
                         output.accept(DNA_SAMPLE_NETHER.get());
                         output.accept(DNA_SAMPLE_BABY.get());
                         output.accept(DNA_SAMPLE_WRONG.get());
+                        for (var pack : ModCompatRegistration.allPacks()) output.accept(pack.get());
                         output.accept(WITHER_PROOF_GLASS_ITEM.get());
                         output.accept(MOB_EXCLUSION_GLASS_ITEM.get());
                         output.accept(PLAYER_EXCLUSION_GLASS_ITEM.get());
@@ -1777,14 +1781,6 @@ public final class Registration {
                         output.accept(MARSHMALLOW.get());
                         output.accept(TOASTED_MARSHMALLOW.get());
                         output.accept(SMORE.get());
-                        if (ModCompatRegistration.DNA_BOOSTER_AQUACULTURE != null)
-                            output.accept(ModCompatRegistration.DNA_BOOSTER_AQUACULTURE.get());
-                        if (ModCompatRegistration.DNA_BOOSTER_AETHER_PASSIVE != null)
-                            output.accept(ModCompatRegistration.DNA_BOOSTER_AETHER_PASSIVE.get());
-                        if (ModCompatRegistration.DNA_BOOSTER_AETHER_HOSTILE != null)
-                            output.accept(ModCompatRegistration.DNA_BOOSTER_AETHER_HOSTILE.get());
-                        if (ModCompatRegistration.DNA_BOOSTER_EVILCRAFT != null)
-                            output.accept(ModCompatRegistration.DNA_BOOSTER_EVILCRAFT.get());
                         output.accept(GIANT_SKELETON_ORNAMENT_ITEM.get());
                         output.accept(GIANT_PLAYER_ORNAMENT_ITEM.get());
                         output.accept(GIANT_HEROBRINE_ORNAMENT_ITEM.get());
@@ -1793,7 +1789,7 @@ public final class Registration {
                         output.accept(skullLights);
                         output.accept(HEAD_PIKE_ITEM.get());
                         // A Mob Head for every mob without a vanilla head (the ones Beheading drops).
-                        for (EntityType<?> type : MobHeads.MOD_HEADS) output.accept(MobHeads.modHead(type));
+                        for (EntityType<?> type : MobHeads.modHeads()) output.accept(MobHeads.modHead(type));
                         for (Essence essence : Essence.values()) {
                             output.accept(ESSENCE_FILTERS.get(essence).get());
                             output.accept(ESSENCE_BUCKETS.get(essence).get());

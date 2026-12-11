@@ -65,6 +65,13 @@ dependencies {
     // Curios soft dependency (26.3 builds are still betas).
     compileOnly "top.theillusivec4.curios:curios-neoforge:17.0.0-beta.2+26.3:api"
 
+    // Every mod jar in a folder, in dev runs: -PdevMods=/path/to/folder. For trying the integrations
+    // with other mods (Mutant Monsters, Antarchy, Alex's, Ice and Fire, ...), which aren't
+    // dependencies of the mod: its mixins and data name them.
+    if (project.hasProperty('devMods')) {
+        localRuntime fileTree(dir: project.property('devMods'), include: '*.jar')
+    }
+
     common(project(path: ':common')) { transitive false }
     shadowCommon(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive false }
 }

@@ -9,7 +9,7 @@ import net.bobofraggins.mobfarmingsupplies.MFSConfig;
  * Server-side configuration for MobFarmingSupplies.
  *
  * <p>Registered from {@link MobFarmingSupplies} via
- * {@code modContainer.registerConfig(ModConfig.Type.SERVER, MFSServerConfig.SPEC)}.
+ * {@code modContainer.registerConfig(ModConfig.Type.SYNCED, MFSServerConfig.SPEC)}.
  * Values are available after the server starts and the config file is loaded.
  */
 public final class MFSServerConfig {
