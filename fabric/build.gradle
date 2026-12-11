@@ -53,6 +53,13 @@ dependencies {
     // NoClassDefFoundError. Dev runtime only; not a dependency of the released jar.
     localRuntime "eu.pb4:trinkets:4.1.1+26.2"
 
+    // Every mod jar in a folder, in dev runs: -PdevMods=/path/to/folder. For trying the integrations
+    // with other mods (Mutant Monsters, Antarchy, Alex's, Ice and Fire, ...), which aren't
+    // dependencies of the mod: its mixins and data name them.
+    if (project.hasProperty('devMods')) {
+        localRuntime fileTree(dir: project.property('devMods'), include: '*.jar')
+    }
+
     common(project(path: ':common')) { transitive false }
     shadowCommon(project(path: ':common', configuration: 'transformProductionFabric')) { transitive false }
 }

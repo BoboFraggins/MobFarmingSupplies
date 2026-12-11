@@ -38,6 +38,15 @@ public final class ChestLootTables {
             "minecraft:chests/village/village_taiga_house"
     );
 
+    /** Ice and Fire's own chests, less its dragons' caves and roosts. */
+    public static final Set<String> ICE_AND_FIRE_CHESTS = Set.of(
+            "iceandfire:chest/graveyard",
+            "iceandfire:chest/mausoleum_chest",
+            "iceandfire:chest/cyclops_cave",
+            "iceandfire:chest/hydra_cave",
+            "iceandfire:chest/village_scribe"
+    );
+
     public static final Set<String> NETHER_END_CHESTS = Set.of(
             "minecraft:chests/nether_bridge",
             "minecraft:chests/bastion_bridge",

@@ -2,7 +2,18 @@
 
 ## 26.3.0.9, 26.2.0.10, 26.1.2.12, 1.21.1.4
 
+* Added support for Alex's Caves (a DNA Booster Pack per cave biome, and disallow DNA on bosses)
+* Added support for Alex's Mobs (Passive and Hostile DNA Booster Packs, Ender Inhibitor stops Cosmic Cod, and disallow DNA on bosses)
+* Added support for Antarchy (DNA Booster Pack and disallow DNA on bosses)
+* Added support for Ecologics (Mob Heads)
+* Added support for Ice and Fire (DNA Booster Packs, its own skulls from Beheading, and disallow DNA on bosses)
+* Added support for Infernal Mobs (Ender Inhibitor stops its Ender and Ninja teleports)
+* Added support for Jaden's Nether Expansion (DNA Booster Pack and Mob Heads)
+* Added support for Mutant Monsters (DNA Booster Pack, Ender Inhibitor, and Mob Heads)
+
 * Fixed keybind registration ordering on Neoforge
+* Fixed chest loot (DNA packs, buttons, Magic Hat, XP Syringes, Omnidirectional Hoppers) never appearing on NeoForge 1.21.1
+* Fixed potential crash on Fabric with magic hats and zombies
 
 ## 1.20.1.0
 
